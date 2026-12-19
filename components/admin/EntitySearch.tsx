@@ -1,10 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Check, ChevronsUpDown, Loader2, User, FileText, Building2, Landmark } from "lucide-react";
+import {
+  Check,
+  ChevronsUpDown,
+  Loader2,
+  User,
+  FileText,
+  Building2,
+  Landmark,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface EntityResult {
@@ -20,17 +39,28 @@ interface EntityResult {
 
 interface EntitySearchProps {
   value?: { entityType: string; entityId: string };
-  onChange: (value: { entityType: string; entityId: string; displayText: string }) => void;
+  onChange: (value: {
+    entityType: string;
+    entityId: string;
+    displayText: string;
+  }) => void;
   entityTypeFilter?: string;
   placeholder?: string;
 }
 
-export function EntitySearch({ value, onChange, entityTypeFilter, placeholder = "Search by name, email, or ID..." }: EntitySearchProps) {
+export function EntitySearch({
+  value,
+  onChange,
+  entityTypeFilter,
+  placeholder = "Search by name, email, or ID...",
+}: EntitySearchProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<EntityResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [selectedResult, setSelectedResult] = useState<EntityResult | null>(null);
+  const [selectedResult, setSelectedResult] = useState<EntityResult | null>(
+    null
+  );
 
   // Debounced search
   useEffect(() => {
@@ -94,11 +124,11 @@ export function EntitySearch({ value, onChange, entityTypeFilter, placeholder = 
   // Format the display text to be more user-friendly
   const formatSelectedDisplay = (result: EntityResult) => {
     return (
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex min-w-0 items-center gap-2">
         {getEntityIcon(result.type)}
-        <div className="flex flex-col min-w-0">
-          <span className="font-medium truncate">{result.displayText}</span>
-          <span className="text-xs text-muted-foreground truncate">
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate font-medium">{result.displayText}</span>
+          <span className="text-muted-foreground truncate text-xs">
             {result.subtitle}
           </span>
         </div>
@@ -113,9 +143,9 @@ export function EntitySearch({ value, onChange, entityTypeFilter, placeholder = 
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between h-auto min-h-[2.5rem] py-2"
+          className="h-auto min-h-[2.5rem] w-full justify-between py-2"
         >
-          <div className="flex-1 min-w-0 text-left">
+          <div className="min-w-0 flex-1 text-left">
             {selectedResult ? (
               formatSelectedDisplay(selectedResult)
             ) : (
@@ -135,10 +165,12 @@ export function EntitySearch({ value, onChange, entityTypeFilter, placeholder = 
           <CommandList>
             {loading ? (
               <div className="flex items-center justify-center py-6">
-                <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
               </div>
             ) : query.length < 2 ? (
-              <CommandEmpty>Type at least 2 characters to search...</CommandEmpty>
+              <CommandEmpty>
+                Type at least 2 characters to search...
+              </CommandEmpty>
             ) : results.length === 0 ? (
               <CommandEmpty>No results found.</CommandEmpty>
             ) : (
@@ -148,18 +180,16 @@ export function EntitySearch({ value, onChange, entityTypeFilter, placeholder = 
                     key={result.id}
                     value={result.id}
                     onSelect={() => handleSelect(result)}
-                    className="flex items-start gap-3 py-3 cursor-pointer"
+                    className="flex cursor-pointer items-start gap-3 py-3"
                   >
-                    <div className="mt-0.5">
-                      {getEntityIcon(result.type)}
-                    </div>
-                    <div className="flex-1 min-w-0">
+                    <div className="mt-0.5">{getEntityIcon(result.type)}</div>
+                    <div className="min-w-0 flex-1">
                       <div className="font-medium">{result.displayText}</div>
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-muted-foreground text-xs">
                         {result.subtitle}
                       </div>
                       {result.email && (
-                        <div className="text-xs text-muted-foreground mt-0.5">
+                        <div className="text-muted-foreground mt-0.5 text-xs">
                           {result.email}
                         </div>
                       )}

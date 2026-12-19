@@ -206,13 +206,13 @@ export function GenericICSUpload<T>({
       {/* Errors */}
       {parseErrors.length > 0 && (
         <div
-          className="rounded-lg border border-red-200 bg-destructive/10 p-4 dark:border-red-800 dark:bg-red-900/20"
+          className="bg-destructive/10 rounded-lg border border-red-200 p-4 dark:border-red-800 dark:bg-red-900/20"
           role="alert"
         >
           <h3 className="mb-2 font-semibold text-red-800 dark:text-red-200">
             Parsing Issues
           </h3>
-          <ul className="space-y-1 text-sm text-destructive dark:text-red-300">
+          <ul className="text-destructive space-y-1 text-sm dark:text-red-300">
             {parseErrors.map((error, index) => (
               <li key={index}>• {error}</li>
             ))}

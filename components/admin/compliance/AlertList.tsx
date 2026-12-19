@@ -112,10 +112,10 @@ export function AlertList() {
       {/* Message Display */}
       {message && (
         <div
-          className={`p-4 rounded-lg border ${
+          className={`rounded-lg border p-4 ${
             message.type === "success"
-              ? "bg-green-50 border-green-200 text-green-800"
-              : "bg-red-50 border-red-200 text-red-800"
+              ? "border-green-200 bg-green-50 text-green-800"
+              : "border-red-200 bg-red-50 text-red-800"
           }`}
         >
           {message.text}
@@ -123,27 +123,27 @@ export function AlertList() {
       )}
 
       {/* Summary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-lg border">
-          <p className="text-sm text-muted-foreground">Total Active</p>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="rounded-lg border bg-white p-4">
+          <p className="text-muted-foreground text-sm">Total Active</p>
           <p className="text-2xl font-bold">{counts.total}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-red-200">
-          <p className="text-sm text-muted-foreground">High Priority</p>
+        <div className="rounded-lg border border-red-200 bg-white p-4">
+          <p className="text-muted-foreground text-sm">High Priority</p>
           <p className="text-2xl font-bold text-red-600">{counts.high}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-orange-200">
-          <p className="text-sm text-muted-foreground">Medium Priority</p>
+        <div className="rounded-lg border border-orange-200 bg-white p-4">
+          <p className="text-muted-foreground text-sm">Medium Priority</p>
           <p className="text-2xl font-bold text-orange-600">{counts.medium}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-blue-200">
-          <p className="text-sm text-muted-foreground">Low Priority</p>
+        <div className="rounded-lg border border-blue-200 bg-white p-4">
+          <p className="text-muted-foreground text-sm">Low Priority</p>
           <p className="text-2xl font-bold text-blue-600">{counts.low}</p>
         </div>
       </div>
 
       {/* Actions Bar */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
             <SelectTrigger className="w-[180px]">
@@ -183,7 +183,7 @@ export function AlertList() {
             disabled={loading}
           >
             <RefreshCw
-              className={`h-4 w-4 mr-2 ${loading ? "animate-spin" : ""}`}
+              className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`}
             />
             Refresh
           </Button>
@@ -193,13 +193,11 @@ export function AlertList() {
       {/* Alerts List */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
         </div>
       ) : alerts.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-lg border">
-          <p className="text-muted-foreground">
-            No active alerts found.
-          </p>
+        <div className="rounded-lg border bg-white py-12 text-center">
+          <p className="text-muted-foreground">No active alerts found.</p>
         </div>
       ) : (
         <div className="grid gap-4">

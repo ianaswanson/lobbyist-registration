@@ -165,7 +165,7 @@ export default async function EmployerReportDetailPage({ params }: PageProps) {
         <div className="mb-6">
           <Link
             href="/reports/employer"
-            className="mb-4 inline-flex items-center text-sm font-medium text-primary hover:text-primary"
+            className="text-primary hover:text-primary mb-4 inline-flex items-center text-sm font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Reports
@@ -397,13 +397,13 @@ export default async function EmployerReportDetailPage({ params }: PageProps) {
         </div>
 
         {/* Grand Total */}
-        <div className="rounded-lg border border-blue-200 bg-primary/10 p-6 shadow">
+        <div className="bg-primary/10 rounded-lg border border-blue-200 p-6 shadow">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-medium text-blue-900">
                 Total Lobbying Spend
               </h3>
-              <p className="mt-1 text-sm text-primary">
+              <p className="text-primary mt-1 text-sm">
                 Direct expenses + Lobbyist payments
               </p>
             </div>
@@ -415,7 +415,7 @@ export default async function EmployerReportDetailPage({ params }: PageProps) {
 
         {/* Admin Notes */}
         {report.reviewNotes && (
-          <div className="mt-6 rounded-lg border border-yellow-200 bg-primary/10 p-6 shadow">
+          <div className="bg-primary/10 mt-6 rounded-lg border border-yellow-200 p-6 shadow">
             <h3 className="mb-2 text-lg font-medium text-yellow-900">
               Admin Review Notes
             </h3>

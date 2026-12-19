@@ -70,13 +70,13 @@ export default async function ProfilePage() {
 
         {/* Account Information (Read-only) */}
         <div className="mt-8 rounded-lg bg-gray-50 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          <h2 className="mb-4 text-lg font-semibold text-gray-900">
             Account Information
           </h2>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <dt className="text-sm font-medium text-gray-500">User ID</dt>
-              <dd className="mt-1 text-sm text-gray-900 font-mono">
+              <dd className="mt-1 font-mono text-sm text-gray-900">
                 {session.user.id}
               </dd>
             </div>

@@ -95,8 +95,8 @@ export function ContractExceptionsPublicClient() {
       </div>
 
       {/* Info Alert */}
-      <Alert className="mb-6 border-blue-200 bg-primary/10">
-        <Info className="h-4 w-4 text-primary" />
+      <Alert className="bg-primary/10 mb-6 border-blue-200">
+        <Info className="text-primary h-4 w-4" />
         <AlertTitle className="text-primary">
           About Contract Exceptions
         </AlertTitle>
@@ -225,7 +225,7 @@ export function ContractExceptionsPublicClient() {
               at:{" "}
               <a
                 href="mailto:chair@multco.us"
-                className="underline hover:text-primary"
+                className="hover:text-primary underline"
               >
                 chair@multco.us
               </a>
@@ -298,8 +298,8 @@ export function ContractExceptionsPublicClient() {
                 </div>
               )}
 
-              <Alert className="border-blue-200 bg-primary/10">
-                <FileCheck className="h-4 w-4 text-primary" />
+              <Alert className="bg-primary/10 border-blue-200">
+                <FileCheck className="text-primary h-4 w-4" />
                 <AlertTitle className="text-primary">Public Record</AlertTitle>
                 <AlertDescription className="text-primary">
                   This exception has been publicly posted in compliance with

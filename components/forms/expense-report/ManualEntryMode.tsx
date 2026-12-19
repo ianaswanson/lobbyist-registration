@@ -68,7 +68,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
             onChange={(e) =>
               setFormData({ ...formData, officialName: e.target.value })
             }
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             placeholder="Commissioner Williams"
           />
         </div>
@@ -86,7 +86,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
             required
             value={formData.date}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
           />
         </div>
       </div>
@@ -104,7 +104,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
           required
           value={formData.payee}
           onChange={(e) => setFormData({ ...formData, payee: e.target.value })}
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+          className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
           placeholder="Portland City Grill"
         />
         <p className="mt-1 text-xs text-gray-500">
@@ -127,7 +127,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
           onChange={(e) =>
             setFormData({ ...formData, purpose: e.target.value })
           }
-          className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+          className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
           placeholder="Lunch meeting to discuss technology infrastructure policy"
         />
       </div>
@@ -154,7 +154,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
               onChange={(e) =>
                 setFormData({ ...formData, amount: e.target.value })
               }
-              className="block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:outline-none"
               placeholder="125.00"
             />
           </div>
@@ -168,7 +168,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
               onChange={(e) =>
                 setFormData({ ...formData, isEstimate: e.target.checked })
               }
-              className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+              className="text-primary focus:ring-primary h-4 w-4 rounded border-gray-300"
             />
             <span className="ml-2 text-sm text-gray-700">
               This is an estimate
@@ -181,7 +181,7 @@ export function ManualEntryMode({ onAdd }: ManualEntryModeProps) {
         <button
           type="submit"
           data-testid="add-expense-button"
-          className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary"
+          className="bg-primary hover:bg-primary rounded-md px-4 py-2 text-white"
         >
           Add Expense Item
         </button>

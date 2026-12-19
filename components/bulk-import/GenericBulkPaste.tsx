@@ -58,15 +58,15 @@ export function GenericBulkPaste<T>({
         </div>
       )}
 
-      <div className="rounded-lg border-2 border-primary/30 bg-primary/10 p-4">
-        <h4 className="mb-2 font-semibold text-primary">
+      <div className="border-primary/30 bg-primary/10 rounded-lg border-2 p-4">
+        <h4 className="text-primary mb-2 font-semibold">
           Format Instructions:
         </h4>
-        <p className="mb-2 text-sm text-primary/80">{formatInstructions}</p>
-        <code className="block rounded bg-primary/20 p-2 text-xs whitespace-pre-wrap text-primary">
+        <p className="text-primary/80 mb-2 text-sm">{formatInstructions}</p>
+        <code className="bg-primary/20 text-primary block rounded p-2 text-xs whitespace-pre-wrap">
           {columns.map((col) => col.label).join(", ")}
         </code>
-        <p className="mt-2 text-xs text-primary">Example: {exampleText}</p>
+        <p className="text-primary mt-2 text-xs">Example: {exampleText}</p>
       </div>
 
       {/* Paste Area */}
@@ -82,7 +82,7 @@ export function GenericBulkPaste<T>({
           rows={8}
           value={textData}
           onChange={(e) => setTextData(e.target.value)}
-          className="block w-full rounded-md border border-gray-300 px-3 py-2 font-mono text-sm focus:border-primary focus:ring-primary focus:outline-none"
+          className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 font-mono text-sm focus:outline-none"
           placeholder={exampleText}
           aria-describedby="paste-instructions"
         />
@@ -91,7 +91,7 @@ export function GenericBulkPaste<T>({
       <button
         onClick={handleParse}
         disabled={!textData.trim()}
-        className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none disabled:bg-gray-300"
+        className="bg-primary hover:bg-primary/90 focus:ring-primary w-full rounded-md px-4 py-2 text-white focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:bg-gray-300"
       >
         Parse Data
       </button>
@@ -99,11 +99,11 @@ export function GenericBulkPaste<T>({
       {/* Errors */}
       {errors.length > 0 && (
         <div
-          className="rounded-lg border-2 border-red-200 bg-destructive/10 p-4"
+          className="bg-destructive/10 rounded-lg border-2 border-red-200 p-4"
           role="alert"
         >
           <h4 className="mb-2 font-semibold text-red-900">Errors:</h4>
-          <ul className="list-inside list-disc space-y-1 text-sm text-destructive">
+          <ul className="text-destructive list-inside list-disc space-y-1 text-sm">
             {errors.map((error, i) => (
               <li key={i}>{error}</li>
             ))}
@@ -113,7 +113,7 @@ export function GenericBulkPaste<T>({
 
       {/* Preview */}
       {preview.length > 0 && (
-        <div className="rounded-lg border-2 border-success/30 bg-success/10 p-4">
+        <div className="border-success/30 bg-success/10 rounded-lg border-2 p-4">
           <h4 className="mb-3 font-semibold text-green-900">
             Preview ({preview.length} items):
           </h4>
@@ -150,7 +150,7 @@ export function GenericBulkPaste<T>({
 
           <button
             onClick={handleImport}
-            className="w-full rounded-md bg-success px-4 py-2 text-white hover:bg-success focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
+            className="bg-success hover:bg-success w-full rounded-md px-4 py-2 text-white focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
           >
             Import {preview.length} {entityName}
           </button>

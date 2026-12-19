@@ -117,7 +117,7 @@ export function DemoCredentialsPanel() {
                   onClick={() =>
                     handleAutoFill(account.email, account.password)
                   }
-                  className="w-full border-b border-gray-100 px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-gray-50 focus:bg-primary/10 focus:outline-none"
+                  className="focus:bg-primary/10 w-full border-b border-gray-100 px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-gray-50 focus:outline-none"
                   type="button"
                 >
                   <div className="flex items-start gap-3">
@@ -165,7 +165,7 @@ export function DemoCredentialsPanel() {
         {/* Toggle button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+          className="bg-primary hover:bg-primary focus:ring-primary flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
           aria-label={
             isExpanded ? "Collapse demo credentials" : "Show demo credentials"
           }

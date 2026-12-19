@@ -48,10 +48,7 @@ export async function POST(
     });
 
     if (!originalReport) {
-      return NextResponse.json(
-        { error: "Report not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Report not found" }, { status: 404 });
     }
 
     // 5. Verify this report belongs to the authenticated user

@@ -222,14 +222,16 @@ export function MyViolationsClient({
       {/* Success/Error Message */}
       {message && (
         <Alert
-          className={`mb-4 ${message.type === "success" ? "border-success/30 bg-success/10" : "border-red-200 bg-destructive/10"}`}
+          className={`mb-4 ${message.type === "success" ? "border-success/30 bg-success/10" : "bg-destructive/10 border-red-200"}`}
         >
           <AlertCircle
             className={`h-4 w-4 ${message.type === "success" ? "text-success" : "text-destructive"}`}
           />
           <AlertTitle
             className={
-              message.type === "success" ? "text-success-foreground" : "text-red-800"
+              message.type === "success"
+                ? "text-success-foreground"
+                : "text-red-800"
             }
           >
             {message.type === "success" ? "Success" : "Error"}
@@ -248,8 +250,8 @@ export function MyViolationsClient({
       {violations.some(
         (v) => v.status === "ISSUED" && !isAppealDeadlinePassed(v.issuedDate)
       ) && (
-        <Alert className="mb-4 border-orange-200 bg-primary/10">
-          <AlertCircle className="h-4 w-4 text-primary" />
+        <Alert className="bg-primary/10 mb-4 border-orange-200">
+          <AlertCircle className="text-primary h-4 w-4" />
           <AlertTitle className="text-orange-800">Action Required</AlertTitle>
           <AlertDescription className="text-orange-700">
             You have{" "}
@@ -394,13 +396,13 @@ export function MyViolationsClient({
                               </div>
                               {canAppeal(violation) && !deadlinePassed && (
                                 <div
-                                  className={`text-xs whitespace-nowrap ${daysLeft <= 7 ? "font-semibold text-destructive" : "text-muted-foreground"}`}
+                                  className={`text-xs whitespace-nowrap ${daysLeft <= 7 ? "text-destructive font-semibold" : "text-muted-foreground"}`}
                                 >
                                   {daysLeft} days left
                                 </div>
                               )}
                               {deadlinePassed && canAppeal(violation) && (
-                                <div className="text-xs whitespace-nowrap text-destructive">
+                                <div className="text-destructive text-xs whitespace-nowrap">
                                   Expired
                                 </div>
                               )}
@@ -569,8 +571,8 @@ export function MyViolationsClient({
 
               {/* Warning about deadline */}
               {daysUntilDeadline(selectedViolation.issuedDate) <= 7 && (
-                <Alert className="border-orange-200 bg-primary/10">
-                  <Calendar className="h-4 w-4 text-primary" />
+                <Alert className="bg-primary/10 border-orange-200">
+                  <Calendar className="text-primary h-4 w-4" />
                   <AlertTitle className="text-orange-800">
                     Urgent: Deadline Approaching
                   </AlertTitle>

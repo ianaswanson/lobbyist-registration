@@ -108,7 +108,7 @@ export function UserAuditLogModal({
           )}
 
           {error && (
-            <div className="rounded-md bg-destructive/10 p-4">
+            <div className="bg-destructive/10 rounded-md p-4">
               <p className="text-sm text-red-800">{error}</p>
             </div>
           )}
@@ -164,7 +164,7 @@ export function UserAuditLogModal({
                                     <span className="font-medium">
                                       {field}:
                                     </span>
-                                    <span className="ml-1 text-destructive">
+                                    <span className="text-destructive ml-1">
                                       {String(change.old || "null")}
                                     </span>
                                     <span className="mx-1">→</span>

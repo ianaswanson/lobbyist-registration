@@ -93,7 +93,7 @@ export default async function EmployerReportsPage() {
             <div className="flex gap-2">
               <a
                 href="/reports/employer/new"
-                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary"
+                className="bg-primary hover:bg-primary rounded-md px-4 py-2 text-sm font-medium text-white"
               >
                 New Report
               </a>

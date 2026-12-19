@@ -36,7 +36,8 @@ export function ReportAmendmentSection({
 }: ReportAmendmentSectionProps) {
   // Determine if this report can be amended
   const amendableStatuses = ["SUBMITTED", "LATE", "APPROVED"];
-  const isAmendable = amendableStatuses.includes(status) && !amendedByReport && canAmend;
+  const isAmendable =
+    amendableStatuses.includes(status) && !amendedByReport && canAmend;
 
   return (
     <div className="space-y-4">

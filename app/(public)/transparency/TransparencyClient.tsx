@@ -241,8 +241,8 @@ export function TransparencyClient({ user }: TransparencyClientProps) {
               Transparency Dashboard
             </h1>
             <p className="text-gray-600">
-              Explore lobbying activity, spending trends, and compliance metrics in
-              Multnomah County
+              Explore lobbying activity, spending trends, and compliance metrics
+              in Multnomah County
             </p>
           </div>
           <div className="space-y-6">
@@ -268,8 +268,8 @@ export function TransparencyClient({ user }: TransparencyClientProps) {
               Transparency Dashboard
             </h1>
             <p className="text-gray-600">
-              Explore lobbying activity, spending trends, and compliance metrics in
-              Multnomah County
+              Explore lobbying activity, spending trends, and compliance metrics
+              in Multnomah County
             </p>
           </div>
           <div className="rounded-lg bg-red-50 p-4 text-red-800">
@@ -290,421 +290,429 @@ export function TransparencyClient({ user }: TransparencyClientProps) {
             Transparency Dashboard
           </h1>
           <p className="text-gray-600">
-            Explore lobbying activity, spending trends, and compliance metrics in
-            Multnomah County
+            Explore lobbying activity, spending trends, and compliance metrics
+            in Multnomah County
           </p>
         </div>
         <div className="space-y-6">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="charts">Charts</TabsTrigger>
-            <TabsTrigger value="rankings">Rankings</TabsTrigger>
-            <TabsTrigger value="details">Details</TabsTrigger>
-          </TabsList>
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <TabsList>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="charts">Charts</TabsTrigger>
+                <TabsTrigger value="rankings">Rankings</TabsTrigger>
+                <TabsTrigger value="details">Details</TabsTrigger>
+              </TabsList>
 
-          <Button onClick={exportToCSV} variant="outline">
-            <Download className="mr-2 h-4 w-4" />
-            Export CSV
-          </Button>
-        </div>
-
-        {/* Overview Tab */}
-        <TabsContent value="overview" className="space-y-8">
-          {/* Summary Cards */}
-          <div>
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">
-              Summary
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <InsightCard
-                title="Total Lobbyists"
-                value={analyticsData.summary.totalLobbyists}
-                subtitle="Registered overall"
-                icon={Users}
-              />
-              <InsightCard
-                title="Total Employers"
-                value={analyticsData.summary.totalEmployers}
-                subtitle="Organizations registered"
-                icon={Building2}
-              />
-              <InsightCard
-                title="Total Reports"
-                value={analyticsData.summary.totalReports}
-                subtitle="Filed to date"
-                icon={FileText}
-              />
-              <InsightCard
-                title="Total Expenses"
-                value={analyticsData.summary.totalExpenses}
-                subtitle="All reported expenses"
-                icon={DollarSign}
-                formatter={(v) => `$${v.toLocaleString()}`}
-              />
+              <Button onClick={exportToCSV} variant="outline">
+                <Download className="mr-2 h-4 w-4" />
+                Export CSV
+              </Button>
             </div>
-          </div>
 
-          {/* Registration Summary with filters */}
-          <div>
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-gray-900">
-                Registration Details
-              </h2>
-              <div className="flex flex-wrap items-center gap-2">
-                <Select value={year} onValueChange={setYear}>
-                  <SelectTrigger className="w-[120px]">
+            {/* Overview Tab */}
+            <TabsContent value="overview" className="space-y-8">
+              {/* Summary Cards */}
+              <div>
+                <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                  Summary
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <InsightCard
+                    title="Total Lobbyists"
+                    value={analyticsData.summary.totalLobbyists}
+                    subtitle="Registered overall"
+                    icon={Users}
+                  />
+                  <InsightCard
+                    title="Total Employers"
+                    value={analyticsData.summary.totalEmployers}
+                    subtitle="Organizations registered"
+                    icon={Building2}
+                  />
+                  <InsightCard
+                    title="Total Reports"
+                    value={analyticsData.summary.totalReports}
+                    subtitle="Filed to date"
+                    icon={FileText}
+                  />
+                  <InsightCard
+                    title="Total Expenses"
+                    value={analyticsData.summary.totalExpenses}
+                    subtitle="All reported expenses"
+                    icon={DollarSign}
+                    formatter={(v) => `$${v.toLocaleString()}`}
+                  />
+                </div>
+              </div>
+
+              {/* Registration Summary with filters */}
+              <div>
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    Registration Details
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Select value={year} onValueChange={setYear}>
+                      <SelectTrigger className="w-[120px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Time</SelectItem>
+                        <SelectItem value="2025">2025</SelectItem>
+                        <SelectItem value="2024">2024</SelectItem>
+                      </SelectContent>
+                    </Select>
+
+                    <Select value={quarter} onValueChange={setQuarter}>
+                      <SelectTrigger className="w-[120px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Quarters</SelectItem>
+                        <SelectItem value="Q1">Q1</SelectItem>
+                        <SelectItem value="Q2">Q2</SelectItem>
+                        <SelectItem value="Q3">Q3</SelectItem>
+                        <SelectItem value="Q4">Q4</SelectItem>
+                      </SelectContent>
+                    </Select>
+
+                    <Select value={entityType} onValueChange={setEntityType}>
+                      <SelectTrigger className="w-[140px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All</SelectItem>
+                        <SelectItem value="lobbyist">Lobbyists</SelectItem>
+                        <SelectItem value="employer">Employers</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <InsightCard
+                    title="Total Lobbyists"
+                    value={insightsData.registrationSummary.total}
+                    subtitle="Registered in period"
+                    trend={insightsData.registrationSummary.trend}
+                    icon={Users}
+                  />
+                  <InsightCard
+                    title="Active Lobbyists"
+                    value={insightsData.registrationSummary.active}
+                    subtitle="Currently approved"
+                    icon={Users}
+                  />
+                  <InsightCard
+                    title="Inactive Lobbyists"
+                    value={insightsData.registrationSummary.inactive}
+                    subtitle="No longer active"
+                    icon={Users}
+                  />
+                  <InsightCard
+                    title="Pending Registrations"
+                    value={insightsData.registrationSummary.pending}
+                    subtitle="Awaiting review"
+                    icon={FileText}
+                  />
+                </div>
+              </div>
+
+              {/* Compliance Overview */}
+              <div>
+                <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                  Compliance Overview
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <InsightCard
+                    title="On-Time Rate"
+                    value={`${insightsData.complianceMetrics.onTimeRate}%`}
+                    subtitle="Reports submitted on time"
+                    icon={TrendingUp}
+                  />
+                  <InsightCard
+                    title="On-Time Submissions"
+                    value={insightsData.complianceMetrics.onTimeSubmissions}
+                    subtitle="Submitted before deadline"
+                    icon={FileText}
+                  />
+                  <InsightCard
+                    title="Late Submissions"
+                    value={insightsData.complianceMetrics.lateSubmissions}
+                    subtitle="Submitted after deadline"
+                    icon={AlertTriangle}
+                  />
+                  <InsightCard
+                    title="Total Violations"
+                    value={insightsData.complianceMetrics.totalViolations}
+                    subtitle="Violations issued"
+                    icon={AlertTriangle}
+                  />
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Charts Tab */}
+            <TabsContent value="charts" className="space-y-8">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  Visual Analytics
+                </h2>
+                <Select value={timeRange} onValueChange={setTimeRange}>
+                  <SelectTrigger className="w-[180px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Time</SelectItem>
-                    <SelectItem value="2025">2025</SelectItem>
-                    <SelectItem value="2024">2024</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Select value={quarter} onValueChange={setQuarter}>
-                  <SelectTrigger className="w-[120px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Quarters</SelectItem>
-                    <SelectItem value="Q1">Q1</SelectItem>
-                    <SelectItem value="Q2">Q2</SelectItem>
-                    <SelectItem value="Q3">Q3</SelectItem>
-                    <SelectItem value="Q4">Q4</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Select value={entityType} onValueChange={setEntityType}>
-                  <SelectTrigger className="w-[140px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All</SelectItem>
-                    <SelectItem value="lobbyist">Lobbyists</SelectItem>
-                    <SelectItem value="employer">Employers</SelectItem>
+                    <SelectItem value="all_time">All Time</SelectItem>
+                    <SelectItem value="ytd">Year to Date</SelectItem>
+                    <SelectItem value="last_year">Last Year</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-            </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <InsightCard
-                title="Total Lobbyists"
-                value={insightsData.registrationSummary.total}
-                subtitle="Registered in period"
-                trend={insightsData.registrationSummary.trend}
-                icon={Users}
-              />
-              <InsightCard
-                title="Active Lobbyists"
-                value={insightsData.registrationSummary.active}
-                subtitle="Currently approved"
-                icon={Users}
-              />
-              <InsightCard
-                title="Inactive Lobbyists"
-                value={insightsData.registrationSummary.inactive}
-                subtitle="No longer active"
-                icon={Users}
-              />
-              <InsightCard
-                title="Pending Registrations"
-                value={insightsData.registrationSummary.pending}
-                subtitle="Awaiting review"
-                icon={FileText}
-              />
-            </div>
-          </div>
+              {loadingAnalytics ? (
+                <div className="grid gap-6 lg:grid-cols-2">
+                  {[1, 2, 3, 4].map((i) => (
+                    <Skeleton key={i} className="h-[400px]" />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid gap-6 lg:grid-cols-2">
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Quarterly Lobbying Expenses
+                    </h3>
+                    <QuarterlyExpensesChart
+                      data={analyticsData.quarterlyExpenses}
+                    />
+                  </div>
 
-          {/* Compliance Overview */}
-          <div>
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">
-              Compliance Overview
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <InsightCard
-                title="On-Time Rate"
-                value={`${insightsData.complianceMetrics.onTimeRate}%`}
-                subtitle="Reports submitted on time"
-                icon={TrendingUp}
-              />
-              <InsightCard
-                title="On-Time Submissions"
-                value={insightsData.complianceMetrics.onTimeSubmissions}
-                subtitle="Submitted before deadline"
-                icon={FileText}
-              />
-              <InsightCard
-                title="Late Submissions"
-                value={insightsData.complianceMetrics.lateSubmissions}
-                subtitle="Submitted after deadline"
-                icon={AlertTriangle}
-              />
-              <InsightCard
-                title="Total Violations"
-                value={insightsData.complianceMetrics.totalViolations}
-                subtitle="Violations issued"
-                icon={AlertTriangle}
-              />
-            </div>
-          </div>
-        </TabsContent>
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Top 10 Employers by Spending
+                    </h3>
+                    <TopEmployersChart data={analyticsData.topEmployers} />
+                  </div>
 
-        {/* Charts Tab */}
-        <TabsContent value="charts" className="space-y-8">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-gray-900">
-              Visual Analytics
-            </h2>
-            <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all_time">All Time</SelectItem>
-                <SelectItem value="ytd">Year to Date</SelectItem>
-                <SelectItem value="last_year">Last Year</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Lobbyist Registration Growth
+                    </h3>
+                    <RegistrationGrowthChart
+                      data={analyticsData.registrationGrowth}
+                    />
+                  </div>
 
-          {loadingAnalytics ? (
-            <div className="grid gap-6 lg:grid-cols-2">
-              {[1, 2, 3, 4].map((i) => (
-                <Skeleton key={i} className="h-[400px]" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">
-                  Quarterly Lobbying Expenses
-                </h3>
-                <QuarterlyExpensesChart
-                  data={analyticsData.quarterlyExpenses}
-                />
-              </div>
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Compliance Rate
+                    </h3>
+                    <ComplianceRateChart data={analyticsData.compliance} />
+                  </div>
+                </div>
+              )}
+            </TabsContent>
 
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">
-                  Top 10 Employers by Spending
-                </h3>
-                <TopEmployersChart data={analyticsData.topEmployers} />
-              </div>
+            {/* Rankings Tab */}
+            <TabsContent value="rankings" className="space-y-8">
+              {/* Spending Analysis */}
+              <div>
+                <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                  Spending Analysis
+                </h2>
+                <div className="mb-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <InsightCard
+                    title="Total Expenses"
+                    value={insightsData.spendingAnalysis.totalExpenses}
+                    subtitle="All reported expenses"
+                    icon={DollarSign}
+                    formatter={(v) => `$${v.toLocaleString()}`}
+                  />
+                  <InsightCard
+                    title="Average Expense"
+                    value={insightsData.spendingAnalysis.averageExpense}
+                    subtitle="Per expense item"
+                    icon={TrendingUp}
+                    formatter={(v) => `$${v.toLocaleString()}`}
+                  />
+                  <InsightCard
+                    title="Total Expense Items"
+                    value={insightsData.spendingAnalysis.expenseCount}
+                    subtitle="Number of line items"
+                    icon={FileText}
+                  />
+                  <InsightCard
+                    title="Average Per Lobbyist"
+                    value={insightsData.spendingAnalysis.avgPerLobbyist}
+                    subtitle="Total expenses / lobbyists"
+                    icon={DollarSign}
+                    formatter={(v) => `$${v.toLocaleString()}`}
+                  />
+                </div>
 
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">
-                  Lobbyist Registration Growth
-                </h3>
-                <RegistrationGrowthChart
-                  data={analyticsData.registrationGrowth}
-                />
-              </div>
-
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">Compliance Rate</h3>
-                <ComplianceRateChart data={analyticsData.compliance} />
-              </div>
-            </div>
-          )}
-        </TabsContent>
-
-        {/* Rankings Tab */}
-        <TabsContent value="rankings" className="space-y-8">
-          {/* Spending Analysis */}
-          <div>
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">
-              Spending Analysis
-            </h2>
-            <div className="mb-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <InsightCard
-                title="Total Expenses"
-                value={insightsData.spendingAnalysis.totalExpenses}
-                subtitle="All reported expenses"
-                icon={DollarSign}
-                formatter={(v) => `$${v.toLocaleString()}`}
-              />
-              <InsightCard
-                title="Average Expense"
-                value={insightsData.spendingAnalysis.averageExpense}
-                subtitle="Per expense item"
-                icon={TrendingUp}
-                formatter={(v) => `$${v.toLocaleString()}`}
-              />
-              <InsightCard
-                title="Total Expense Items"
-                value={insightsData.spendingAnalysis.expenseCount}
-                subtitle="Number of line items"
-                icon={FileText}
-              />
-              <InsightCard
-                title="Average Per Lobbyist"
-                value={insightsData.spendingAnalysis.avgPerLobbyist}
-                subtitle="Total expenses / lobbyists"
-                icon={DollarSign}
-                formatter={(v) => `$${v.toLocaleString()}`}
-              />
-            </div>
-
-            {/* Top Spenders Tables */}
-            <div className="grid gap-6 md:grid-cols-2">
-              {/* Top Employers */}
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">Top 10 Employers</h3>
-                {insightsData.spendingAnalysis.topEmployers.length > 0 ? (
-                  <div className="space-y-2">
-                    {insightsData.spendingAnalysis.topEmployers.map(
-                      (employer, index) => (
-                        <div
-                          key={employer.name}
-                          className="flex items-center justify-between border-b pb-2 last:border-0"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-gray-500">
-                              #{index + 1}
-                            </span>
-                            <span className="text-sm">{employer.name}</span>
-                          </div>
-                          <span className="font-medium text-blue-800">
-                            ${employer.total.toLocaleString()}
-                          </span>
-                        </div>
-                      )
+                {/* Top Spenders Tables */}
+                <div className="grid gap-6 md:grid-cols-2">
+                  {/* Top Employers */}
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Top 10 Employers
+                    </h3>
+                    {insightsData.spendingAnalysis.topEmployers.length > 0 ? (
+                      <div className="space-y-2">
+                        {insightsData.spendingAnalysis.topEmployers.map(
+                          (employer, index) => (
+                            <div
+                              key={employer.name}
+                              className="flex items-center justify-between border-b pb-2 last:border-0"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-medium text-gray-500">
+                                  #{index + 1}
+                                </span>
+                                <span className="text-sm">{employer.name}</span>
+                              </div>
+                              <span className="font-medium text-blue-800">
+                                ${employer.total.toLocaleString()}
+                              </span>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-500">
+                        No spending data available for selected period
+                      </p>
                     )}
                   </div>
-                ) : (
-                  <p className="text-sm text-gray-500">
-                    No spending data available for selected period
-                  </p>
-                )}
-              </div>
 
-              {/* Top Lobbyists */}
-              <div className="rounded-lg bg-white p-6 shadow">
-                <h3 className="mb-4 text-lg font-semibold">
-                  Top 10 Lobbyists by Expenses
-                </h3>
-                {insightsData.spendingAnalysis.topLobbyists.length > 0 ? (
-                  <div className="space-y-2">
-                    {insightsData.spendingAnalysis.topLobbyists.map(
-                      (lobbyist, index) => (
-                        <div
-                          key={lobbyist.name}
-                          className="flex items-center justify-between border-b pb-2 last:border-0"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-gray-500">
-                              #{index + 1}
-                            </span>
-                            <span className="text-sm">{lobbyist.name}</span>
-                          </div>
-                          <span className="font-medium text-blue-800">
-                            ${lobbyist.total.toLocaleString()}
-                          </span>
-                        </div>
-                      )
+                  {/* Top Lobbyists */}
+                  <div className="rounded-lg bg-white p-6 shadow">
+                    <h3 className="mb-4 text-lg font-semibold">
+                      Top 10 Lobbyists by Expenses
+                    </h3>
+                    {insightsData.spendingAnalysis.topLobbyists.length > 0 ? (
+                      <div className="space-y-2">
+                        {insightsData.spendingAnalysis.topLobbyists.map(
+                          (lobbyist, index) => (
+                            <div
+                              key={lobbyist.name}
+                              className="flex items-center justify-between border-b pb-2 last:border-0"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-medium text-gray-500">
+                                  #{index + 1}
+                                </span>
+                                <span className="text-sm">{lobbyist.name}</span>
+                              </div>
+                              <span className="font-medium text-blue-800">
+                                ${lobbyist.total.toLocaleString()}
+                              </span>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-500">
+                        No expense data available for selected period
+                      </p>
                     )}
                   </div>
-                ) : (
-                  <p className="text-sm text-gray-500">
-                    No expense data available for selected period
-                  </p>
-                )}
+                </div>
               </div>
-            </div>
-          </div>
-        </TabsContent>
+            </TabsContent>
 
-        {/* Details Tab */}
-        <TabsContent value="details" className="space-y-8">
-          {/* Entity Counts */}
-          <div>
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">
-              Entity Counts
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <InsightCard
-                title="Total Employers"
-                value={insightsData.entityCounts.employers}
-                subtitle="Registered organizations"
-                icon={Building2}
-              />
-              <InsightCard
-                title="Active Board Members"
-                value={insightsData.entityCounts.activeBoardMembers}
-                subtitle="Currently serving"
-                icon={Users}
-              />
-              <InsightCard
-                title="Calendar Entries"
-                value={insightsData.entityCounts.calendarEntries}
-                subtitle="Board member events"
-                icon={Calendar}
-              />
-              <InsightCard
-                title="Total Reports"
-                value={insightsData.entityCounts.totalReports}
-                subtitle="Expense reports filed"
-                icon={FileText}
-              />
-            </div>
-          </div>
-
-          {/* Quarterly Breakdown */}
-          {insightsData.quarterlyBreakdown.length > 0 && (
-            <div>
-              <h2 className="mb-4 text-xl font-semibold text-gray-900">
-                Quarterly Breakdown
-              </h2>
-              <div className="overflow-x-auto rounded-lg bg-white shadow">
-                <table className="w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                        Quarter
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                        Total Expenses
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                        Number of Reports
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-200 bg-white">
-                    {insightsData.quarterlyBreakdown.map((q) => (
-                      <tr key={q.quarter}>
-                        <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-900">
-                          {q.quarter}
-                        </td>
-                        <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
-                          ${q.expenses.toLocaleString()}
-                        </td>
-                        <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-500">
-                          {q.reports}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            {/* Details Tab */}
+            <TabsContent value="details" className="space-y-8">
+              {/* Entity Counts */}
+              <div>
+                <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                  Entity Counts
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <InsightCard
+                    title="Total Employers"
+                    value={insightsData.entityCounts.employers}
+                    subtitle="Registered organizations"
+                    icon={Building2}
+                  />
+                  <InsightCard
+                    title="Active Board Members"
+                    value={insightsData.entityCounts.activeBoardMembers}
+                    subtitle="Currently serving"
+                    icon={Users}
+                  />
+                  <InsightCard
+                    title="Calendar Entries"
+                    value={insightsData.entityCounts.calendarEntries}
+                    subtitle="Board member events"
+                    icon={Calendar}
+                  />
+                  <InsightCard
+                    title="Total Reports"
+                    value={insightsData.entityCounts.totalReports}
+                    subtitle="Expense reports filed"
+                    icon={FileText}
+                  />
+                </div>
               </div>
-            </div>
-          )}
 
-          {/* Footer note */}
-          <div className="rounded-lg bg-blue-50 p-4 text-sm text-gray-700">
-            <p className="font-medium">About This Dashboard</p>
-            <p className="mt-1">
-              All metrics are calculated in real-time from submitted reports and
-              registrations. Data reflects selected filters and time periods.
-              Last updated: {new Date().toLocaleString()}.
-            </p>
-          </div>
-        </TabsContent>
-      </Tabs>
+              {/* Quarterly Breakdown */}
+              {insightsData.quarterlyBreakdown.length > 0 && (
+                <div>
+                  <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                    Quarterly Breakdown
+                  </h2>
+                  <div className="overflow-x-auto rounded-lg bg-white shadow">
+                    <table className="w-full">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th className="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
+                            Quarter
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
+                            Total Expenses
+                          </th>
+                          <th className="px-6 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
+                            Number of Reports
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200 bg-white">
+                        {insightsData.quarterlyBreakdown.map((q) => (
+                          <tr key={q.quarter}>
+                            <td className="px-6 py-4 text-sm font-medium whitespace-nowrap text-gray-900">
+                              {q.quarter}
+                            </td>
+                            <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
+                              ${q.expenses.toLocaleString()}
+                            </td>
+                            <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
+                              {q.reports}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* Footer note */}
+              <div className="rounded-lg bg-blue-50 p-4 text-sm text-gray-700">
+                <p className="font-medium">About This Dashboard</p>
+                <p className="mt-1">
+                  All metrics are calculated in real-time from submitted reports
+                  and registrations. Data reflects selected filters and time
+                  periods. Last updated: {new Date().toLocaleString()}.
+                </p>
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </>

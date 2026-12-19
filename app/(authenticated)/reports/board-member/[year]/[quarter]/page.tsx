@@ -80,7 +80,8 @@ export default async function BoardMemberQuarterDetailPage({
 
   if (
     !data ||
-    (data.BoardCalendarEntry.length === 0 && data.BoardLobbyingReceipt.length === 0)
+    (data.BoardCalendarEntry.length === 0 &&
+      data.BoardLobbyingReceipt.length === 0)
   ) {
     notFound();
   }
@@ -112,7 +113,7 @@ export default async function BoardMemberQuarterDetailPage({
         <div className="mb-6">
           <Link
             href="/reports/board-member"
-            className="mb-4 inline-flex items-center text-sm font-medium text-primary hover:text-primary"
+            className="text-primary hover:text-primary mb-4 inline-flex items-center text-sm font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Reports
@@ -300,11 +301,11 @@ export default async function BoardMemberQuarterDetailPage({
         </div>
 
         {/* Public Posting Note */}
-        <div className="rounded-lg border border-blue-200 bg-primary/10 p-6 shadow">
+        <div className="bg-primary/10 rounded-lg border border-blue-200 p-6 shadow">
           <h3 className="text-lg font-medium text-blue-900">
             Public Transparency (§3.001)
           </h3>
-          <p className="mt-2 text-sm text-primary">
+          <p className="text-primary mt-2 text-sm">
             This information is publicly posted on the county website and
             maintained for a minimum of one year to ensure transparency in board
             member interactions with lobbyists.
