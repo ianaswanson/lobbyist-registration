@@ -36,7 +36,7 @@ test.describe("Demo Features", () => {
 
       // Check download link exists
       const downloadLink = page.locator(
-        'a[download*="board-calendar-sample.csv"]'
+        'a[download][href="/demo-files/board-calendar-sample.csv"]'
       );
       await expect(downloadLink).toBeVisible();
 
@@ -61,7 +61,7 @@ test.describe("Demo Features", () => {
     test("should show demo files panel on lobbyist expenses page", async ({
       page,
     }) => {
-      await page.goto("/reports/lobbyist");
+      await page.goto("/reports/lobbyist/new");
 
       // Check demo files button
       const demoButton = page.locator('button:has-text("Demo Files")');
@@ -88,7 +88,7 @@ test.describe("Demo Features", () => {
     test("should show demo files panel on employer expenses page", async ({
       page,
     }) => {
-      await page.goto("/reports/employer");
+      await page.goto("/reports/employer/new");
 
       // Check demo files button
       const demoButton = page.locator('button:has-text("Demo Files")');
@@ -108,12 +108,12 @@ test.describe("Demo Features", () => {
     }) => {
       await page.goto("/auth/signin");
 
-      // Check demo guide link is visible at bottom right
-      const demoGuideLink = page.locator('a:has-text("Demo Guide")');
+      // Check the "Learn More" documentation link is visible at bottom right
+      const demoGuideLink = page.locator('a:has-text("Learn More")');
       await expect(demoGuideLink).toBeVisible();
 
-      // Should link to demo guide
-      await expect(demoGuideLink).toHaveAttribute("href", "/DEMO-GUIDE.html");
+      // Should link to the documentation hub
+      await expect(demoGuideLink).toHaveAttribute("href", "/index.html");
     });
 
     test("should display demo guide button on authenticated pages", async ({
@@ -126,8 +126,8 @@ test.describe("Demo Features", () => {
       await page.click('button[type="submit"]');
       await page.waitForURL("/dashboard");
 
-      // Check demo guide button is still visible
-      const demoGuideLink = page.locator('a:has-text("Demo Guide")');
+      // Check the documentation link is still visible
+      const demoGuideLink = page.locator('a:has-text("Learn More")');
       await expect(demoGuideLink).toBeVisible();
     });
   });
