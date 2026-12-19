@@ -112,8 +112,8 @@ export function AnalyticsClient() {
       </div>
 
       {/* Info Alert */}
-      <Alert className="mb-6 border-blue-200 bg-primary/10">
-        <Info className="h-4 w-4 text-primary" />
+      <Alert className="bg-primary/10 mb-6 border-blue-200">
+        <Info className="text-primary h-4 w-4" />
         <AlertTitle className="text-primary">About This Data</AlertTitle>
         <AlertDescription className="text-primary">
           This dashboard aggregates data from submitted quarterly expense
@@ -225,7 +225,7 @@ export function AnalyticsClient() {
                     </div>
                     <div className="h-6 w-full overflow-hidden rounded-full bg-gray-200">
                       <div
-                        className="flex h-full items-center justify-end bg-primary px-2 text-xs font-medium text-white transition-all"
+                        className="bg-primary flex h-full items-center justify-end px-2 text-xs font-medium text-white transition-all"
                         style={{ width: `${percentage}%` }}
                       >
                         {percentage > 20 && `${quarter.reportCount} reports`}
@@ -271,7 +271,7 @@ export function AnalyticsClient() {
                     className="flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
+                      <span className="bg-primary/20 text-primary flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
                         {index + 1}
                       </span>
                       <span className="max-w-[200px] truncate text-sm font-medium">
@@ -310,7 +310,7 @@ export function AnalyticsClient() {
                     className="flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
+                      <span className="bg-primary/20 text-primary flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
                         {index + 1}
                       </span>
                       <span className="max-w-[200px] truncate text-sm font-medium">
@@ -349,7 +349,7 @@ export function AnalyticsClient() {
                     className="flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-success/20 text-xs font-bold text-success">
+                      <span className="bg-success/20 text-success flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
                         {index + 1}
                       </span>
                       <span className="max-w-[200px] truncate text-sm font-medium">
@@ -384,7 +384,7 @@ export function AnalyticsClient() {
               </div>
               <div className="h-6 w-full overflow-hidden rounded-full bg-gray-200">
                 <div
-                  className="flex h-full items-center justify-end bg-primary px-2 text-xs font-medium text-white"
+                  className="bg-primary flex h-full items-center justify-end px-2 text-xs font-medium text-white"
                   style={{
                     width: `${(data.summary.totalLobbyistSpending / data.summary.totalSpending) * 100}%`,
                   }}
@@ -408,7 +408,7 @@ export function AnalyticsClient() {
               </div>
               <div className="h-6 w-full overflow-hidden rounded-full bg-gray-200">
                 <div
-                  className="flex h-full items-center justify-end bg-primary px-2 text-xs font-medium text-white"
+                  className="bg-primary flex h-full items-center justify-end px-2 text-xs font-medium text-white"
                   style={{
                     width: `${(data.summary.totalEmployerSpending / data.summary.totalSpending) * 100}%`,
                   }}

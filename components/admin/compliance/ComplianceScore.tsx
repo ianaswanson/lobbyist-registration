@@ -45,8 +45,8 @@ export function ComplianceScore() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <div className="h-4 bg-gray-200 rounded animate-pulse" />
-            <div className="h-4 bg-gray-200 rounded animate-pulse w-3/4" />
+            <div className="h-4 animate-pulse rounded bg-gray-200" />
+            <div className="h-4 w-3/4 animate-pulse rounded bg-gray-200" />
           </div>
         </CardContent>
       </Card>
@@ -92,7 +92,7 @@ export function ComplianceScore() {
           >
             {metrics.onTimeSubmissionRate.toFixed(1)}%
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-1 text-sm">
             On-Time Submission Rate
           </p>
           <Progress
@@ -103,30 +103,30 @@ export function ComplianceScore() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-4 pt-4 border-t">
+        <div className="grid grid-cols-2 gap-4 border-t pt-4">
           <div className="text-center">
             <p className="text-2xl font-bold">
               {metrics.totalReportsThisQuarter}
             </p>
-            <p className="text-xs text-muted-foreground">Reports Submitted</p>
+            <p className="text-muted-foreground text-xs">Reports Submitted</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-orange-600">
               {metrics.lateReports}
             </p>
-            <p className="text-xs text-muted-foreground">Late Submissions</p>
+            <p className="text-muted-foreground text-xs">Late Submissions</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-red-600">
               {metrics.overdueReports}
             </p>
-            <p className="text-xs text-muted-foreground">Overdue Reports</p>
+            <p className="text-muted-foreground text-xs">Overdue Reports</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-yellow-600">
               {metrics.activeViolations}
             </p>
-            <p className="text-xs text-muted-foreground">Active Violations</p>
+            <p className="text-muted-foreground text-xs">Active Violations</p>
           </div>
         </div>
       </CardContent>

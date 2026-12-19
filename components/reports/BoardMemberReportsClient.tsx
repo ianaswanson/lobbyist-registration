@@ -39,7 +39,7 @@ export function BoardMemberReportsClient({
           </p>
           <a
             href="/board-member/calendar"
-            className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary"
+            className="bg-primary hover:bg-primary mt-4 inline-block rounded-md px-4 py-2 text-sm font-medium text-white"
           >
             Add Calendar & Receipts
           </a>
@@ -122,11 +122,11 @@ export function BoardMemberReportsClient({
         </div>
       )}
 
-      <div className="mt-6 rounded-lg border border-blue-200 bg-primary/10 p-4">
+      <div className="bg-primary/10 mt-6 rounded-lg border border-blue-200 p-4">
         <h3 className="text-sm font-medium text-blue-900">
           Ordinance Requirement (§3.001)
         </h3>
-        <p className="mt-1 text-sm text-primary">
+        <p className="text-primary mt-1 text-sm">
           Board members must post quarterly calendars and lobbying receipts over
           $50. Data must remain publicly posted for at least 1 year.
         </p>

@@ -70,16 +70,18 @@ export function HourLogForm({ onSuccess }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <Alert className="border-red-200 bg-destructive/10">
-          <AlertCircle className="h-4 w-4 text-destructive" />
+        <Alert className="bg-destructive/10 border-red-200">
+          <AlertCircle className="text-destructive h-4 w-4" />
           <AlertTitle className="text-red-800">Error</AlertTitle>
-          <AlertDescription className="text-destructive">{error}</AlertDescription>
+          <AlertDescription className="text-destructive">
+            {error}
+          </AlertDescription>
         </Alert>
       )}
 
       {thresholdWarning && (
-        <Alert className="border-yellow-200 bg-primary/10">
-          <AlertTriangle className="h-4 w-4 text-primary" />
+        <Alert className="bg-primary/10 border-yellow-200">
+          <AlertTriangle className="text-primary h-4 w-4" />
           <AlertTitle className="text-yellow-800">
             Registration Required
           </AlertTitle>
@@ -105,7 +107,7 @@ export function HourLogForm({ onSuccess }: Props) {
             onChange={(e) => setActivityDate(e.target.value)}
             max={new Date().toISOString().split("T")[0]} // Can't log future dates
             required
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
           />
           <p className="mt-1 text-xs text-gray-500">
             When did this lobbying activity occur?
@@ -129,7 +131,7 @@ export function HourLogForm({ onSuccess }: Props) {
             max="24"
             step="0.25"
             required
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
             placeholder="e.g., 2.5"
           />
           <p className="mt-1 text-xs text-gray-500">
@@ -152,7 +154,7 @@ export function HourLogForm({ onSuccess }: Props) {
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
           required
-          className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+          className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border-gray-300 shadow-sm sm:text-sm"
           placeholder="Describe the lobbying activity (e.g., meeting with county commissioners about transportation policy)"
         />
         <p className="mt-1 text-xs text-gray-500">
@@ -165,7 +167,7 @@ export function HourLogForm({ onSuccess }: Props) {
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-primary hover:bg-primary focus:ring-primary inline-flex justify-center rounded-md border border-transparent px-4 py-2 text-sm font-medium text-white shadow-sm focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Adding..." : "Add Hours"}
         </button>

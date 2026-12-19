@@ -215,9 +215,7 @@ export function ViolationsClient() {
           year: report.year,
           dueDate: new Date(report.dueDate),
           status: report.status,
-          submittedAt: report.submittedAt
-            ? new Date(report.submittedAt)
-            : null,
+          submittedAt: report.submittedAt ? new Date(report.submittedAt) : null,
           entityName:
             entityType === "LOBBYIST_REPORT"
               ? report.lobbyist?.name
@@ -364,7 +362,7 @@ export function ViolationsClient() {
           className={`mb-6 ${
             message.type === "success"
               ? "border-success/30 bg-success/10"
-              : "border-red-200 bg-destructive/10"
+              : "bg-destructive/10 border-red-200"
           }`}
         >
           <AlertCircle
@@ -374,7 +372,9 @@ export function ViolationsClient() {
           />
           <AlertTitle
             className={
-              message.type === "success" ? "text-success-foreground" : "text-red-800"
+              message.type === "success"
+                ? "text-success-foreground"
+                : "text-red-800"
             }
           >
             {message.type === "success" ? "Success" : "Error"}
@@ -408,7 +408,9 @@ export function ViolationsClient() {
 
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="entity-search">Who is this violation for?</Label>
+                <Label htmlFor="entity-search">
+                  Who is this violation for?
+                </Label>
                 <EntitySearch
                   value={
                     newViolation.entityType && newViolation.entityId
@@ -427,7 +429,7 @@ export function ViolationsClient() {
                   }
                   placeholder="Search for a person or report..."
                 />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-muted-foreground text-xs">
                   Search by name, email, or report details
                 </p>
               </div>
@@ -445,13 +447,15 @@ export function ViolationsClient() {
                   <FileText className="h-4 w-4" />
                   <AlertTitle>Report Context</AlertTitle>
                   <AlertDescription>
-                    <div className="space-y-2 text-sm mt-2">
+                    <div className="mt-2 space-y-2 text-sm">
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <strong>Entity:</strong> {relatedReportContext.entityName}
+                          <strong>Entity:</strong>{" "}
+                          {relatedReportContext.entityName}
                         </div>
                         <div>
-                          <strong>Period:</strong> {relatedReportContext.quarter}{" "}
+                          <strong>Period:</strong>{" "}
+                          {relatedReportContext.quarter}{" "}
                           {relatedReportContext.year}
                         </div>
                         <div>
@@ -472,7 +476,7 @@ export function ViolationsClient() {
                         )}
                         {!relatedReportContext.submittedAt &&
                           relatedReportContext.status === "OVERDUE" && (
-                            <div className="col-span-2 text-destructive">
+                            <div className="text-destructive col-span-2">
                               <strong>Days Overdue:</strong>{" "}
                               {Math.floor(
                                 (new Date().getTime() -
@@ -483,12 +487,12 @@ export function ViolationsClient() {
                             </div>
                           )}
                       </div>
-                      <div className="mt-2 pt-2 border-t">
+                      <div className="mt-2 border-t pt-2">
                         <a
                           href={`/admin/reports/${newViolation.entityId}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary hover:underline text-sm flex items-center gap-1"
+                          className="text-primary flex items-center gap-1 text-sm hover:underline"
                         >
                           View Full Report <Eye className="h-3 w-3" />
                         </a>
@@ -554,9 +558,15 @@ export function ViolationsClient() {
 
                 {/* Quick-select buttons based on violation type */}
                 {newViolation.violationType && (
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    <p className="text-xs text-muted-foreground w-full mb-1">
-                      Suggested amounts for {violationTypeLabels[newViolation.violationType as keyof typeof violationTypeLabels]}:
+                  <div className="mb-2 flex flex-wrap gap-2">
+                    <p className="text-muted-foreground mb-1 w-full text-xs">
+                      Suggested amounts for{" "}
+                      {
+                        violationTypeLabels[
+                          newViolation.violationType as keyof typeof violationTypeLabels
+                        ]
+                      }
+                      :
                     </p>
                     {newViolation.violationType === "LATE_REPORT" && (
                       <>
@@ -565,7 +575,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "50" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "50",
+                            })
                           }
                         >
                           $50 (Minor delay)
@@ -575,7 +588,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "100" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "100",
+                            })
                           }
                         >
                           $100 (Standard)
@@ -585,7 +601,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "200" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "200",
+                            })
                           }
                         >
                           $200 (Repeated)
@@ -599,7 +618,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "100" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "100",
+                            })
                           }
                         >
                           $100 (First offense)
@@ -609,7 +631,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "250" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "250",
+                            })
                           }
                         >
                           $250 (Repeated)
@@ -619,7 +644,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "500" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "500",
+                            })
                           }
                         >
                           $500 (Maximum)
@@ -633,7 +661,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "150" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "150",
+                            })
                           }
                         >
                           $150 (1-5 days late)
@@ -643,7 +674,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "300" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "300",
+                            })
                           }
                         >
                           $300 (6-14 days)
@@ -653,7 +687,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "500" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "500",
+                            })
                           }
                         >
                           $500 (15+ days)
@@ -667,7 +704,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "250" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "250",
+                            })
                           }
                         >
                           $250 (Minor error)
@@ -677,7 +717,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "500" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "500",
+                            })
                           }
                         >
                           $500 (Intentional)
@@ -685,14 +728,18 @@ export function ViolationsClient() {
                       </>
                     )}
                     {(newViolation.violationType === "PROHIBITED_CONDUCT" ||
-                      newViolation.violationType === "MISSING_AUTHORIZATION") && (
+                      newViolation.violationType ===
+                        "MISSING_AUTHORIZATION") && (
                       <>
                         <Button
                           type="button"
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "200" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "200",
+                            })
                           }
                         >
                           $200 (First offense)
@@ -702,7 +749,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "350" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "350",
+                            })
                           }
                         >
                           $350 (Repeated)
@@ -712,7 +762,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "500" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "500",
+                            })
                           }
                         >
                           $500 (Serious)
@@ -726,7 +779,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "0" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "0",
+                            })
                           }
                         >
                           $0 (Warning only)
@@ -736,7 +792,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "100" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "100",
+                            })
                           }
                         >
                           $100 (Minor)
@@ -746,7 +805,10 @@ export function ViolationsClient() {
                           size="sm"
                           variant="outline"
                           onClick={() =>
-                            setNewViolation({ ...newViolation, fineAmount: "250" })
+                            setNewViolation({
+                              ...newViolation,
+                              fineAmount: "250",
+                            })
                           }
                         >
                           $250 (Moderate)
@@ -778,7 +840,8 @@ export function ViolationsClient() {
                   />
                 </div>
                 <p className="text-muted-foreground text-sm">
-                  Leave at $0 to issue warning/educational letter only. Per §3.808, fines may not exceed $500.
+                  Leave at $0 to issue warning/educational letter only. Per
+                  §3.808, fines may not exceed $500.
                 </p>
               </div>
 
@@ -1140,7 +1203,7 @@ export function ViolationsClient() {
                         ))}
                         <a
                           href="/admin/appeals"
-                          className="mt-2 inline-block text-sm font-medium text-primary hover:underline"
+                          className="text-primary mt-2 inline-block text-sm font-medium hover:underline"
                         >
                           View in Appeals Dashboard →
                         </a>

@@ -256,7 +256,7 @@ export function AppealsClient() {
           className={`mb-6 ${
             message.type === "success"
               ? "border-success/30 bg-success/10"
-              : "border-red-200 bg-destructive/10"
+              : "bg-destructive/10 border-red-200"
           }`}
         >
           <AlertCircle
@@ -266,7 +266,9 @@ export function AppealsClient() {
           />
           <AlertTitle
             className={
-              message.type === "success" ? "text-success-foreground" : "text-red-800"
+              message.type === "success"
+                ? "text-success-foreground"
+                : "text-red-800"
             }
           >
             {message.type === "success" ? "Success" : "Error"}
@@ -432,7 +434,7 @@ export function AppealsClient() {
                                 ).toLocaleDateString()}
                               </div>
                               <div
-                                className={`text-xs ${daysUntilDeadline <= 7 ? "font-semibold text-destructive" : "text-muted-foreground"}`}
+                                className={`text-xs ${daysUntilDeadline <= 7 ? "text-destructive font-semibold" : "text-muted-foreground"}`}
                               >
                                 {daysUntilDeadline > 0
                                   ? `${daysUntilDeadline} days left`
@@ -442,7 +444,9 @@ export function AppealsClient() {
                             <TableCell>
                               <span
                                 className={
-                                  isUrgent ? "font-semibold text-destructive" : ""
+                                  isUrgent
+                                    ? "text-destructive font-semibold"
+                                    : ""
                                 }
                               >
                                 {daysPending} days
@@ -592,8 +596,8 @@ export function AppealsClient() {
 
               {/* Hearing Date Display */}
               {selectedAppeal.hearingDate && (
-                <Alert className="border-blue-200 bg-primary/10">
-                  <Calendar className="h-4 w-4 text-primary" />
+                <Alert className="bg-primary/10 border-blue-200">
+                  <Calendar className="text-primary h-4 w-4" />
                   <AlertTitle className="text-primary">
                     Hearing Scheduled
                   </AlertTitle>
@@ -668,7 +672,7 @@ export function AppealsClient() {
                     }`}
                   >
                     <div className="mb-2 flex items-center gap-2">
-                      <XCircle className="h-5 w-5 text-destructive" />
+                      <XCircle className="text-destructive h-5 w-5" />
                       <span className="font-semibold">Uphold Fine</span>
                     </div>
                     <p className="text-muted-foreground text-xs">
@@ -685,7 +689,7 @@ export function AppealsClient() {
                     }`}
                   >
                     <div className="mb-2 flex items-center gap-2">
-                      <CheckCircle className="h-5 w-5 text-success" />
+                      <CheckCircle className="text-success h-5 w-5" />
                       <span className="font-semibold">Overturn Fine</span>
                     </div>
                     <p className="text-muted-foreground text-xs">

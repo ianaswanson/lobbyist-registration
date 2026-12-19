@@ -238,7 +238,7 @@ export function BoardMemberCalendarForm({
           className={`${
             message.type === "success"
               ? "border-success/30 bg-success/10"
-              : "border-red-200 bg-destructive/10"
+              : "bg-destructive/10 border-red-200"
           }`}
         >
           <AlertCircle
@@ -248,7 +248,9 @@ export function BoardMemberCalendarForm({
           />
           <AlertTitle
             className={
-              message.type === "success" ? "text-success-foreground" : "text-red-800"
+              message.type === "success"
+                ? "text-success-foreground"
+                : "text-red-800"
             }
           >
             {message.type === "success" ? "Success" : "Error"}
@@ -286,7 +288,7 @@ export function BoardMemberCalendarForm({
               id="quarter"
               value={quarter}
               onChange={(e) => setQuarter(e.target.value)}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             >
               <option value="Q1">Q1 (Jan-Mar) - Due April 15</option>
               <option value="Q2">Q2 (Apr-Jun) - Due July 15</option>
@@ -306,7 +308,7 @@ export function BoardMemberCalendarForm({
               id="year"
               value={year}
               onChange={(e) => setYear(parseInt(e.target.value))}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             />
           </div>
         </div>
@@ -424,7 +426,7 @@ export function BoardMemberCalendarForm({
                             eventTitle: e.target.value,
                           })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                         placeholder="Budget Planning Meeting"
                       />
                     </div>
@@ -446,7 +448,7 @@ export function BoardMemberCalendarForm({
                             eventDate: e.target.value,
                           })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -470,7 +472,7 @@ export function BoardMemberCalendarForm({
                             eventTime: e.target.value,
                           })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -492,7 +494,7 @@ export function BoardMemberCalendarForm({
                             participants: e.target.value,
                           })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                         placeholder="County staff, community members"
                       />
                     </div>
@@ -501,7 +503,7 @@ export function BoardMemberCalendarForm({
                   <div className="flex justify-end">
                     <button
                       type="submit"
-                      className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary"
+                      className="bg-primary hover:bg-primary rounded-md px-4 py-2 text-white"
                     >
                       Add Calendar Entry
                     </button>
@@ -559,8 +561,8 @@ export function BoardMemberCalendarForm({
                       ))}
                     </tbody>
                   </table>
-                  <div className="mt-4 rounded-md bg-primary/10 p-4">
-                    <p className="text-sm text-primary">
+                  <div className="bg-primary/10 mt-4 rounded-md p-4">
+                    <p className="text-primary text-sm">
                       <strong>{calendarEntries.length}</strong> calendar{" "}
                       {calendarEntries.length === 1 ? "entry" : "entries"} will
                       be posted publicly for at least 1 year.
@@ -640,7 +642,8 @@ export function BoardMemberCalendarForm({
                         htmlFor="lobbyistName"
                         className="block text-sm font-medium text-gray-700"
                       >
-                        Lobbyist Name <span className="text-destructive">*</span>
+                        Lobbyist Name{" "}
+                        <span className="text-destructive">*</span>
                       </label>
                       <input
                         type="text"
@@ -653,7 +656,7 @@ export function BoardMemberCalendarForm({
                             lobbyistName: e.target.value,
                           })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                         placeholder="Jane Smith"
                       />
                     </div>
@@ -672,7 +675,7 @@ export function BoardMemberCalendarForm({
                         onChange={(e) =>
                           setNewReceipt({ ...newReceipt, date: e.target.value })
                         }
-                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                        className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -692,7 +695,7 @@ export function BoardMemberCalendarForm({
                       onChange={(e) =>
                         setNewReceipt({ ...newReceipt, payee: e.target.value })
                       }
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                      className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                       placeholder="Restaurant or vendor name"
                     />
                   </div>
@@ -715,7 +718,7 @@ export function BoardMemberCalendarForm({
                           purpose: e.target.value,
                         })
                       }
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+                      className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
                       placeholder="Lunch meeting to discuss..."
                     />
                   </div>
@@ -745,7 +748,7 @@ export function BoardMemberCalendarForm({
                               amount: e.target.value,
                             })
                           }
-                          className="block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:border-primary focus:ring-primary focus:outline-none"
+                          className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:outline-none"
                           placeholder="125.00"
                         />
                       </div>
@@ -755,7 +758,7 @@ export function BoardMemberCalendarForm({
                   <div className="flex justify-end">
                     <button
                       type="submit"
-                      className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90"
+                      className="bg-primary hover:bg-primary/90 rounded-md px-4 py-2 text-white"
                     >
                       Add Receipt
                     </button>
@@ -817,11 +820,11 @@ export function BoardMemberCalendarForm({
                       ))}
                     </tbody>
                   </table>
-                  <div className="mt-4 flex items-center justify-between rounded-md bg-primary/10 p-4">
-                    <span className="text-sm font-medium text-primary">
+                  <div className="bg-primary/10 mt-4 flex items-center justify-between rounded-md p-4">
+                    <span className="text-primary text-sm font-medium">
                       Total Receipts:
                     </span>
-                    <span className="text-lg font-bold text-primary">
+                    <span className="text-primary text-lg font-bold">
                       ${totalReceiptAmount.toFixed(2)}
                     </span>
                   </div>
@@ -848,7 +851,7 @@ export function BoardMemberCalendarForm({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-2 rounded-md bg-success px-6 py-2 text-white hover:bg-success disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-success hover:bg-success flex items-center gap-2 rounded-md px-6 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Submitting..." : "Submit & Post Publicly"}
@@ -857,11 +860,11 @@ export function BoardMemberCalendarForm({
       )}
 
       {/* Information */}
-      <div className="rounded-lg border border-blue-200 bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-lg border border-blue-200 p-4">
         <h4 className="mb-2 font-semibold text-blue-900">
           Important Information:
         </h4>
-        <ul className="list-inside list-disc space-y-1 text-sm text-primary">
+        <ul className="text-primary list-inside list-disc space-y-1 text-sm">
           <li>
             Quarterly calendar must be posted within 15 days after quarter ends
           </li>

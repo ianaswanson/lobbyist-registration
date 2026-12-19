@@ -6,7 +6,7 @@ export default async function Home() {
   const session = await auth();
 
   return (
-    <div className="min-h-screen bg-secondary">
+    <div className="bg-secondary min-h-screen">
       <SkipLink />
       <PublicNavigation user={session?.user} />
 
@@ -29,10 +29,10 @@ export default async function Home() {
           {/* Exemption Checker */}
           <a
             href="/exemption-checker"
-            className="group relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-success hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
+            className="group hover:border-success relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
             aria-label="Check if you need to register as a lobbyist"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-success/20 text-success transition-colors group-hover:bg-success group-hover:text-white">
+            <div className="bg-success/20 text-success group-hover:bg-success flex h-12 w-12 items-center justify-center rounded-lg transition-colors group-hover:text-white">
               <svg
                 className="h-6 w-6"
                 fill="none"
@@ -56,7 +56,7 @@ export default async function Home() {
               register as a lobbyist
             </p>
             <div
-              className="mt-4 flex items-center text-sm font-medium text-success group-hover:text-success"
+              className="text-success group-hover:text-success mt-4 flex items-center text-sm font-medium"
               aria-hidden="true"
             >
               Check now
@@ -79,10 +79,10 @@ export default async function Home() {
           {/* Search Lobbyists */}
           <a
             href="/search"
-            className="group relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-primary hover:shadow-md focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+            className="group hover:border-primary focus:ring-primary relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:outline-none"
             aria-label="Search the lobbyist registry"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <div className="bg-primary/10 text-primary group-hover:bg-primary flex h-12 w-12 items-center justify-center rounded-lg transition-colors group-hover:text-white">
               <svg
                 className="h-6 w-6"
                 fill="none"
@@ -106,7 +106,7 @@ export default async function Home() {
               expense reports
             </p>
             <div
-              className="mt-4 flex items-center text-sm font-medium text-primary group-hover:text-primary/90"
+              className="text-primary group-hover:text-primary/90 mt-4 flex items-center text-sm font-medium"
               aria-hidden="true"
             >
               Search now
@@ -129,10 +129,10 @@ export default async function Home() {
           {/* View Board Calendars */}
           <a
             href="/board-calendars"
-            className="group relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:border-primary hover:shadow-md focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+            className="group hover:border-primary focus:ring-primary relative rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:outline-none"
             aria-label="View board member calendars and lobbying receipts"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <div className="bg-primary/10 text-primary group-hover:bg-primary flex h-12 w-12 items-center justify-center rounded-lg transition-colors group-hover:text-white">
               <svg
                 className="h-6 w-6"
                 fill="none"
@@ -156,7 +156,7 @@ export default async function Home() {
               members
             </p>
             <div
-              className="mt-4 flex items-center text-sm font-medium text-primary group-hover:text-primary/90"
+              className="text-primary group-hover:text-primary/90 mt-4 flex items-center text-sm font-medium"
               aria-hidden="true"
             >
               View calendars
@@ -220,13 +220,13 @@ export default async function Home() {
         </div>
 
         {/* Contact Section */}
-        <div className="mt-8 rounded-lg border border-primary/20 bg-primary/5 p-6">
-          <h3 className="mb-2 font-semibold text-primary">Questions?</h3>
-          <p className="text-sm text-foreground">
+        <div className="border-primary/20 bg-primary/5 mt-8 rounded-lg border p-6">
+          <h3 className="text-primary mb-2 font-semibold">Questions?</h3>
+          <p className="text-foreground text-sm">
             Contact Multnomah County staff at{" "}
             <a
               href="mailto:lobbying@multco.us"
-              className="font-medium text-primary underline hover:text-primary/80"
+              className="text-primary hover:text-primary/80 font-medium underline"
             >
               lobbying@multco.us
             </a>{" "}

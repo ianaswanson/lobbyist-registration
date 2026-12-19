@@ -77,13 +77,13 @@ export function PasswordChangeForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="rounded-md bg-red-50 border border-red-200 p-4">
+        <div className="rounded-md border border-red-200 bg-red-50 p-4">
           <p className="text-sm text-red-800">{error}</p>
         </div>
       )}
 
       {success && (
-        <div className="rounded-md bg-green-50 border border-green-200 p-4">
+        <div className="rounded-md border border-green-200 bg-green-50 p-4">
           <p className="text-sm text-green-800">{success}</p>
         </div>
       )}
@@ -106,7 +106,7 @@ export function PasswordChangeForm() {
           <button
             type="button"
             onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 hover:text-gray-700"
           >
             {showCurrentPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -135,7 +135,7 @@ export function PasswordChangeForm() {
           <button
             type="button"
             onClick={() => setShowNewPassword(!showNewPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 hover:text-gray-700"
           >
             {showNewPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -157,7 +157,9 @@ export function PasswordChangeForm() {
             <PasswordRequirement met={hasLowerCase}>
               One lowercase letter
             </PasswordRequirement>
-            <PasswordRequirement met={hasNumber}>One number</PasswordRequirement>
+            <PasswordRequirement met={hasNumber}>
+              One number
+            </PasswordRequirement>
             <PasswordRequirement met={hasSpecialChar}>
               One special character (!@#$%^&*...)
             </PasswordRequirement>
@@ -183,7 +185,7 @@ export function PasswordChangeForm() {
           <button
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 hover:text-gray-700"
           >
             {showConfirmPassword ? (
               <EyeOff className="h-4 w-4" />

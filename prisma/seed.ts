@@ -593,7 +593,8 @@ async function createApprovedData(
           {
             date: "2025-03-20",
             payee: "Water Avenue Coffee",
-            purpose: "Brief coffee on solar panel permitting streamlining proposal",
+            purpose:
+              "Brief coffee on solar panel permitting streamlining proposal",
             amount: 54.0,
             official: "Commissioner Garcia",
           },
@@ -820,7 +821,8 @@ async function createApprovedData(
       quarter: "Q1" as Quarter,
     },
     {
-      title: "Dinner Meeting with TechCorp Industries - Cybersecurity Funding Request",
+      title:
+        "Dinner Meeting with TechCorp Industries - Cybersecurity Funding Request",
       date: "2025-05-22",
       time: "6:00 PM - 8:30 PM",
       participants:
@@ -828,7 +830,8 @@ async function createApprovedData(
       quarter: "Q2" as Quarter,
     },
     {
-      title: "Meeting with TechCorp Industries - AI Policy and Accessibility Standards",
+      title:
+        "Meeting with TechCorp Industries - AI Policy and Accessibility Standards",
       date: "2025-08-25",
       time: "5:30 PM - 7:30 PM",
       participants:
@@ -840,7 +843,8 @@ async function createApprovedData(
   // Commissioner Chen meets with Jane Smith (Healthcare Policy)
   const chenCalendar = [
     {
-      title: "Meeting with Healthcare Advocates Group - Medicaid Expansion Proposal",
+      title:
+        "Meeting with Healthcare Advocates Group - Medicaid Expansion Proposal",
       date: "2025-02-19",
       time: "6:00 PM - 8:00 PM",
       participants:
@@ -848,7 +852,8 @@ async function createApprovedData(
       quarter: "Q1" as Quarter,
     },
     {
-      title: "Dinner Meeting with Healthcare Advocates Group - Behavioral Health Funding Request",
+      title:
+        "Dinner Meeting with Healthcare Advocates Group - Behavioral Health Funding Request",
       date: "2025-05-18",
       time: "6:30 PM - 9:00 PM",
       participants:
@@ -856,7 +861,8 @@ async function createApprovedData(
       quarter: "Q2" as Quarter,
     },
     {
-      title: "Meeting with Healthcare Advocates Group - Health Equity Initiative Advocacy",
+      title:
+        "Meeting with Healthcare Advocates Group - Health Equity Initiative Advocacy",
       date: "2025-08-20",
       time: "6:00 PM - 8:00 PM",
       participants:
@@ -868,7 +874,8 @@ async function createApprovedData(
   // Commissioner Garcia meets with Michael Chen (Environmental Policy)
   const garciaCalendar = [
     {
-      title: "Meeting with Green Energy Coalition - Renewable Energy Incentives Proposal",
+      title:
+        "Meeting with Green Energy Coalition - Renewable Energy Incentives Proposal",
       date: "2025-02-25",
       time: "12:30 PM - 2:00 PM",
       participants:
@@ -876,7 +883,8 @@ async function createApprovedData(
       quarter: "Q1" as Quarter,
     },
     {
-      title: "Dinner Meeting with Green Energy Coalition - Climate Action Budget Request",
+      title:
+        "Dinner Meeting with Green Energy Coalition - Climate Action Budget Request",
       date: "2025-05-28",
       time: "6:00 PM - 8:30 PM",
       participants:
@@ -884,7 +892,8 @@ async function createApprovedData(
       quarter: "Q2" as Quarter,
     },
     {
-      title: "Meeting with Green Energy Coalition - Environmental Programs Advocacy",
+      title:
+        "Meeting with Green Energy Coalition - Environmental Programs Advocacy",
       date: "2025-08-28",
       time: "5:30 PM - 7:30 PM",
       participants:
@@ -1168,7 +1177,9 @@ async function createComplianceAlerts(
     },
   });
 
-  console.log("   ✓ Created 3 compliance alerts (1 OVERDUE_REPORT, 1 UNUSUAL_SPENDING, 1 DUPLICATE_ENTRY)");
+  console.log(
+    "   ✓ Created 3 compliance alerts (1 OVERDUE_REPORT, 1 UNUSUAL_SPENDING, 1 DUPLICATE_ENTRY)"
+  );
 }
 
 // ============================================================================

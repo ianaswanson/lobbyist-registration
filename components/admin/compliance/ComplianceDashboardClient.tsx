@@ -40,19 +40,19 @@ export function ComplianceDashboardClient({
           </TabsContent>
 
           <TabsContent value="score">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               <div className="lg:col-span-1">
                 <ComplianceScore />
               </div>
-              <div className="lg:col-span-2 space-y-4">
-                <div className="bg-white rounded-lg border p-6">
-                  <h3 className="text-lg font-semibold mb-4">
+              <div className="space-y-4 lg:col-span-2">
+                <div className="rounded-lg border bg-white p-6">
+                  <h3 className="mb-4 text-lg font-semibold">
                     Compliance Guidelines
                   </h3>
                   <div className="space-y-3 text-sm text-gray-600">
                     <div className="flex items-start gap-3">
-                      <div className="mt-0.5 h-5 w-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-green-600 text-xs">✓</span>
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-green-100">
+                        <span className="text-xs text-green-600">✓</span>
                       </div>
                       <div>
                         <strong className="text-gray-900">
@@ -62,8 +62,8 @@ export function ComplianceDashboardClient({
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <div className="mt-0.5 h-5 w-5 rounded-full bg-yellow-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-yellow-600 text-xs">!</span>
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-yellow-100">
+                        <span className="text-xs text-yellow-600">!</span>
                       </div>
                       <div>
                         <strong className="text-gray-900">
@@ -73,8 +73,8 @@ export function ComplianceDashboardClient({
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <div className="mt-0.5 h-5 w-5 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-red-600 text-xs">✕</span>
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
+                        <span className="text-xs text-red-600">✕</span>
                       </div>
                       <div>
                         <strong className="text-gray-900">
@@ -86,16 +86,16 @@ export function ComplianceDashboardClient({
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg border p-6">
-                  <h3 className="text-lg font-semibold mb-4">
+                <div className="rounded-lg border bg-white p-6">
+                  <h3 className="mb-4 text-lg font-semibold">
                     Automated Monitoring
                   </h3>
-                  <p className="text-sm text-gray-600 mb-4">
+                  <p className="mb-4 text-sm text-gray-600">
                     The system automatically monitors for compliance issues and
                     generates alerts. Check the{" "}
                     <button
                       onClick={() => setActiveTab("alerts")}
-                      className="text-primary hover:underline font-medium"
+                      className="text-primary font-medium hover:underline"
                     >
                       Compliance Alerts
                     </button>{" "}

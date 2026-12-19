@@ -112,20 +112,20 @@ export function GenericCSVUpload<T>({
       )}
 
       {/* Step 1: Download Template */}
-      <div className="rounded-lg border-2 border-success/30 bg-success/10 p-4">
+      <div className="border-success/30 bg-success/10 rounded-lg border-2 p-4">
         <div className="flex items-center justify-between">
           <div>
             <h4 className="mb-1 font-semibold text-green-900">
               Step 1: Download CSV Template
             </h4>
-            <p className="text-sm text-success">
+            <p className="text-success text-sm">
               Use this template to ensure correct formatting
             </p>
           </div>
           <a
             href={templateUrl}
             download={templateName}
-            className="rounded-md bg-success px-4 py-2 text-white hover:bg-success focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
+            className="bg-success hover:bg-success rounded-md px-4 py-2 text-white focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
           >
             Download Template
           </a>
@@ -133,7 +133,7 @@ export function GenericCSVUpload<T>({
       </div>
 
       {/* Step 2: Upload CSV */}
-      <div className="rounded-lg border-2 border-blue-200 bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-lg border-2 border-blue-200 p-4">
         <h4 className="mb-3 font-semibold text-blue-900">
           Step 2: Upload Your CSV File
         </h4>
@@ -142,11 +142,11 @@ export function GenericCSVUpload<T>({
           id="csv-upload"
           accept=".csv"
           onChange={handleFileChange}
-          className="block w-full text-sm text-gray-500 file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-primary"
+          className="file:bg-primary hover:file:bg-primary block w-full text-sm text-gray-500 file:mr-4 file:rounded-md file:border-0 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
           aria-label={`Upload ${entityName} CSV file`}
         />
         {file && (
-          <p className="mt-2 text-sm text-primary">
+          <p className="text-primary mt-2 text-sm">
             ✓ File selected: {file.name}
           </p>
         )}
@@ -155,13 +155,13 @@ export function GenericCSVUpload<T>({
       {/* Errors */}
       {errors.length > 0 && (
         <div
-          className="rounded-lg border-2 border-red-200 bg-destructive/10 p-4"
+          className="bg-destructive/10 rounded-lg border-2 border-red-200 p-4"
           role="alert"
         >
           <h4 className="mb-2 font-semibold text-red-900">
             Errors Found in CSV:
           </h4>
-          <ul className="list-inside list-disc space-y-1 text-sm text-destructive">
+          <ul className="text-destructive list-inside list-disc space-y-1 text-sm">
             {errors.map((error, i) => (
               <li key={i}>{error}</li>
             ))}
@@ -171,7 +171,7 @@ export function GenericCSVUpload<T>({
 
       {/* Preview */}
       {preview.length > 0 && (
-        <div className="rounded-lg border-2 border-yellow-200 bg-primary/10 p-4">
+        <div className="bg-primary/10 rounded-lg border-2 border-yellow-200 p-4">
           <h4 className="mb-3 font-semibold text-yellow-900">
             Step 3: Preview & Import ({preview.length} items)
           </h4>
@@ -208,7 +208,7 @@ export function GenericCSVUpload<T>({
 
           <button
             onClick={handleImport}
-            className="w-full rounded-md bg-yellow-600 px-4 py-2 text-white hover:bg-yellow-700 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+            className="focus:ring-primary w-full rounded-md bg-yellow-600 px-4 py-2 text-white hover:bg-yellow-700 focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             Import {preview.length} {entityName}
           </button>

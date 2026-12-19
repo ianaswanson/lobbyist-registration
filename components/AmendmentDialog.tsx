@@ -46,15 +46,18 @@ export function AmendmentDialog({
     setError("");
 
     try {
-      const response = await fetch(`/api/reports/${reportType}/${reportId}/amend`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amendmentReason: reason.trim(),
-        }),
-      });
+      const response = await fetch(
+        `/api/reports/${reportType}/${reportId}/amend`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            amendmentReason: reason.trim(),
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -66,7 +69,9 @@ export function AmendmentDialog({
       router.push(`/reports/${reportType}/edit/${data.amendedReport.id}`);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create amendment");
+      setError(
+        err instanceof Error ? err.message : "Failed to create amendment"
+      );
       setIsSubmitting(false);
     }
   };
@@ -105,12 +110,12 @@ export function AmendmentDialog({
               disabled={isSubmitting}
             />
             <p className="text-sm text-gray-500">
-              This will create a new draft report with all data from the original.
-              You can then edit and resubmit it.
+              This will create a new draft report with all data from the
+              original. You can then edit and resubmit it.
             </p>
           </div>
           {error && (
-            <div className="rounded-md bg-red-50 border border-red-200 p-3">
+            <div className="rounded-md border border-red-200 bg-red-50 p-3">
               <p className="text-sm text-red-800">{error}</p>
             </div>
           )}

@@ -35,7 +35,7 @@ export default async function SignInPage({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-secondary">
+    <div className="bg-secondary flex min-h-screen items-center justify-center">
       {/* Demo Credentials Panel - bottom center */}
       <DemoCredentialsPanel />
 
@@ -43,7 +43,7 @@ export default async function SignInPage({
         <div className="text-center">
           <Link
             href="/"
-            className="mb-4 inline-flex items-center text-sm text-primary hover:text-primary/80"
+            className="text-primary hover:text-primary/80 mb-4 inline-flex items-center text-sm"
           >
             <svg
               className="mr-1 h-4 w-4"
@@ -67,7 +67,7 @@ export default async function SignInPage({
         </div>
 
         {params.error && (
-          <div className="rounded-md bg-destructive/10 p-4">
+          <div className="bg-destructive/10 rounded-md p-4">
             <p className="text-sm text-red-800">
               Invalid email or password. Please try again.
             </p>
@@ -89,7 +89,7 @@ export default async function SignInPage({
                 type="email"
                 autoComplete="email"
                 required
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary focus:outline-none"
+                className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none"
               />
             </div>
 
@@ -106,14 +106,14 @@ export default async function SignInPage({
                 type="password"
                 autoComplete="current-password"
                 required
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:ring-primary focus:outline-none"
+                className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary/90 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+            className="bg-primary hover:bg-primary/90 focus:ring-primary w-full rounded-md px-4 py-2 text-white focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             Sign in
           </button>

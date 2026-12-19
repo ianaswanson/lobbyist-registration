@@ -82,7 +82,7 @@ export function AlertCard({ alert, onReview }: AlertCardProps) {
   };
 
   return (
-    <Card className="hover:shadow-md transition-shadow">
+    <Card className="transition-shadow hover:shadow-md">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-start gap-3">
@@ -108,8 +108,8 @@ export function AlertCard({ alert, onReview }: AlertCardProps) {
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <p className="text-sm text-muted-foreground mb-4">{alert.message}</p>
-        <div className="flex items-center gap-2 flex-wrap">
+        <p className="text-muted-foreground mb-4 text-sm">{alert.message}</p>
+        <div className="flex flex-wrap items-center gap-2">
           {isActionableAlert(alert.type) && (
             <Button
               size="sm"

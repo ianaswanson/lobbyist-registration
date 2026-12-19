@@ -36,10 +36,10 @@ export function ThresholdAlert({
         isRegistered
           ? "border-success bg-success/10"
           : isPending
-            ? "border-yellow-500 bg-primary/10"
+            ? "bg-primary/10 border-yellow-500"
             : isDeadlineClose
               ? "border-destructive bg-destructive/10"
-              : "border-orange-500 bg-primary/10"
+              : "bg-primary/10 border-orange-500"
       }`}
     >
       <div className="flex">
@@ -109,7 +109,9 @@ export function ThresholdAlert({
               </div>
             ) : (
               <div
-                className={isDeadlineClose ? "text-destructive" : "text-orange-700"}
+                className={
+                  isDeadlineClose ? "text-destructive" : "text-orange-700"
+                }
               >
                 <p className="mb-2 font-medium">
                   You have exceeded 10 lobbying hours in this quarter.
@@ -132,8 +134,8 @@ export function ThresholdAlert({
                     href="/register/lobbyist"
                     className={`inline-flex items-center rounded-md border border-transparent px-4 py-2 text-sm font-medium text-white ${
                       isDeadlineClose
-                        ? "bg-red-600 hover:bg-red-700 focus:ring-destructive"
-                        : "bg-orange-600 hover:bg-orange-700 focus:ring-primary"
+                        ? "focus:ring-destructive bg-red-600 hover:bg-red-700"
+                        : "focus:ring-primary bg-orange-600 hover:bg-orange-700"
                     } focus:ring-2 focus:ring-offset-2 focus:outline-none`}
                   >
                     Register Now →

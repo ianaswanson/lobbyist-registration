@@ -14,7 +14,13 @@ import { QuarterlyExpensesChart } from "@/components/analytics/QuarterlyExpenses
 import { TopEmployersChart } from "@/components/analytics/TopEmployersChart";
 import { RegistrationGrowthChart } from "@/components/analytics/RegistrationGrowthChart";
 import { ComplianceRateChart } from "@/components/analytics/ComplianceRateChart";
-import { Download, TrendingUp, Users, FileText, DollarSign } from "lucide-react";
+import {
+  Download,
+  TrendingUp,
+  Users,
+  FileText,
+  DollarSign,
+} from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface AnalyticsData {
@@ -170,13 +176,13 @@ export function AnalyticsClient() {
             <CardTitle className="text-sm font-medium">
               Total Lobbyists
             </CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <Users className="text-muted-foreground h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {data.summary.totalLobbyists}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               Approved registrations
             </p>
           </CardContent>
@@ -187,13 +193,13 @@ export function AnalyticsClient() {
             <CardTitle className="text-sm font-medium">
               Total Employers
             </CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <TrendingUp className="text-muted-foreground h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {data.summary.totalEmployers}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               Registered organizations
             </p>
           </CardContent>
@@ -201,16 +207,16 @@ export function AnalyticsClient() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Total Reports
-            </CardTitle>
-            <FileText className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Total Reports</CardTitle>
+            <FileText className="text-muted-foreground h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {data.summary.totalReports}
             </div>
-            <p className="text-xs text-muted-foreground">Expense reports filed</p>
+            <p className="text-muted-foreground text-xs">
+              Expense reports filed
+            </p>
           </CardContent>
         </Card>
 
@@ -219,13 +225,15 @@ export function AnalyticsClient() {
             <CardTitle className="text-sm font-medium">
               Total Expenses
             </CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <DollarSign className="text-muted-foreground h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               ${data.summary.totalExpenses.toLocaleString()}
             </div>
-            <p className="text-xs text-muted-foreground">Reported lobbying expenses</p>
+            <p className="text-muted-foreground text-xs">
+              Reported lobbying expenses
+            </p>
           </CardContent>
         </Card>
       </div>

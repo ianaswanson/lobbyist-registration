@@ -1,6 +1,13 @@
 "use client";
 
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Legend,
+  Tooltip,
+} from "recharts";
 
 interface ComplianceRateChartProps {
   data: {
@@ -46,7 +53,10 @@ export function ComplianceRateChart({ data }: ComplianceRateChartProps) {
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: number, name: string) => [value, `${name} Submissions`]}
+            formatter={(value: number, name: string) => [
+              value,
+              `${name} Submissions`,
+            ]}
             contentStyle={{
               backgroundColor: "white",
               border: "1px solid #e5e7eb",

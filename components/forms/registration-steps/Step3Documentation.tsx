@@ -54,7 +54,7 @@ export function Step3Documentation({
         </p>
       </div>
 
-      <div className="rounded-md bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-md p-4">
         <div className="flex">
           <div className="flex-shrink-0">
             <svg
@@ -70,10 +70,10 @@ export function Step3Documentation({
             </svg>
           </div>
           <div className="ml-3">
-            <h3 className="text-sm font-medium text-primary">
+            <h3 className="text-primary text-sm font-medium">
               Required Documentation
             </h3>
-            <div className="mt-2 text-sm text-primary">
+            <div className="text-primary mt-2 text-sm">
               <p>
                 The authorization document must be signed by an officer of the
                 employer and include:
@@ -94,7 +94,7 @@ export function Step3Documentation({
 
       {/* Error Message */}
       {error && (
-        <div className="rounded-md border border-red-200 bg-destructive/10 p-4">
+        <div className="bg-destructive/10 rounded-md border border-red-200 p-4">
           <div className="flex">
             <div className="flex-shrink-0">
               <svg
@@ -111,7 +111,7 @@ export function Step3Documentation({
             </div>
             <div className="ml-3">
               <h3 className="text-sm font-medium text-red-800">Error</h3>
-              <div className="mt-1 text-sm text-destructive">
+              <div className="text-destructive mt-1 text-sm">
                 <p>{error}</p>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function Step3Documentation({
         required
       />
 
-      <div className="rounded-md bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-md p-4">
         <div className="flex">
           <div className="flex-shrink-0">
             <svg
@@ -165,13 +165,13 @@ export function Step3Documentation({
         <button
           type="button"
           onClick={onBack}
-          className="rounded-md border border-gray-300 bg-white px-6 py-2 text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+          className="focus:ring-primary rounded-md border border-gray-300 bg-white px-6 py-2 text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-offset-2 focus:outline-none"
         >
           Back
         </button>
         <button
           type="submit"
-          className="rounded-md bg-primary px-6 py-2 text-white hover:bg-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+          className="bg-primary hover:bg-primary focus:ring-primary rounded-md px-6 py-2 text-white focus:ring-2 focus:ring-offset-2 focus:outline-none"
         >
           Next: Review & Submit
         </button>

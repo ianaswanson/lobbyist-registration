@@ -273,10 +273,12 @@ export async function GET(
 
     // Map PascalCase relations to camelCase for backwards compatibility (employer reports only)
     if (reportType === "employer" && report.EmployerLobbyistPayment) {
-      report.lobbyistPayments = report.EmployerLobbyistPayment.map((payment: any) => ({
-        ...payment,
-        lobbyist: payment.Lobbyist,
-      }));
+      report.lobbyistPayments = report.EmployerLobbyistPayment.map(
+        (payment: any) => ({
+          ...payment,
+          lobbyist: payment.Lobbyist,
+        })
+      );
     }
 
     // 4. Return report details

@@ -122,7 +122,7 @@ export function EmployerReportsClient({
           </p>
           <a
             href="/reports/employer/new"
-            className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary"
+            className="bg-primary hover:bg-primary mt-4 inline-block rounded-md px-4 py-2 text-sm font-medium text-white"
           >
             Create Report
           </a>
@@ -171,21 +171,29 @@ export function EmployerReportsClient({
                     {report.year}
                   </td>
                   <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-900">
-                    {report.lineItems.length === 0 && report.EmployerLobbyistPayment.length === 0 && report.status !== ReportStatus.DRAFT ? (
-                      <span className="italic text-gray-500">No activity reported</span>
+                    {report.lineItems.length === 0 &&
+                    report.EmployerLobbyistPayment.length === 0 &&
+                    report.status !== ReportStatus.DRAFT ? (
+                      <span className="text-gray-500 italic">
+                        No activity reported
+                      </span>
                     ) : (
                       formatCurrency(report.totalLobbyingSpend)
                     )}
                   </td>
                   <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
-                    {report.lineItems.length === 0 && report.EmployerLobbyistPayment.length === 0 && report.status !== ReportStatus.DRAFT ? (
+                    {report.lineItems.length === 0 &&
+                    report.EmployerLobbyistPayment.length === 0 &&
+                    report.status !== ReportStatus.DRAFT ? (
                       <span className="italic">—</span>
                     ) : (
                       report.lineItems.length
                     )}
                   </td>
                   <td className="px-6 py-4 text-sm whitespace-nowrap text-gray-500">
-                    {report.lineItems.length === 0 && report.EmployerLobbyistPayment.length === 0 && report.status !== ReportStatus.DRAFT ? (
+                    {report.lineItems.length === 0 &&
+                    report.EmployerLobbyistPayment.length === 0 &&
+                    report.status !== ReportStatus.DRAFT ? (
                       <span className="italic">—</span>
                     ) : (
                       report.EmployerLobbyistPayment.length

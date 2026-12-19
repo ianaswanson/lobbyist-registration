@@ -35,14 +35,14 @@ export async function register() {
           if (process.env.SKIP_AUTO_SEED !== "true") {
             await execAsync("npm run db:seed");
             console.log("✅ Auto-seed complete! Test accounts ready.");
-            console.log(
-              "   Lobbyist: john.doe@lobbying.com / lobbyist123"
-            );
+            console.log("   Lobbyist: john.doe@lobbying.com / lobbyist123");
             console.log("   Employer: contact@techcorp.com / employer123");
             console.log("   Admin: admin@multnomah.gov / Demo2025!Admin");
           }
         } else {
-          console.log(`✅ Database has data (${userCount} users) - skipping auto-seed`);
+          console.log(
+            `✅ Database has data (${userCount} users) - skipping auto-seed`
+          );
         }
       } catch (error) {
         console.error("⚠️  Auto-seed check failed:", error);
