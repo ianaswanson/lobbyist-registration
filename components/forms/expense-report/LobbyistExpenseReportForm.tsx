@@ -69,7 +69,6 @@ export function LobbyistExpenseReportForm({
 
           // Check if we have a report
           if (report) {
-
             // Transform line items to match our ExpenseLineItem type
             if (report.lineItems && report.lineItems.length > 0) {
               const transformedExpenses = report.lineItems.map((item: any) => ({
@@ -250,12 +249,12 @@ export function LobbyistExpenseReportForm({
       {/* Loading Indicator */}
       {isLoading && (
         <div
-          className="rounded-md border border-blue-200 bg-primary/10 p-4"
+          className="bg-primary/10 rounded-md border border-blue-200 p-4"
           data-testid="loading-indicator"
         >
           <div className="flex items-center">
             <svg
-              className="h-5 w-5 animate-spin text-primary"
+              className="text-primary h-5 w-5 animate-spin"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -274,7 +273,7 @@ export function LobbyistExpenseReportForm({
                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
               ></path>
             </svg>
-            <span className="ml-3 text-sm font-medium text-primary">
+            <span className="text-primary ml-3 text-sm font-medium">
               Loading existing report data...
             </span>
           </div>
@@ -283,10 +282,10 @@ export function LobbyistExpenseReportForm({
 
       {/* Unsaved Changes Warning */}
       {hasUnsavedChanges && (
-        <div className="rounded-md border border-yellow-300 bg-primary/10 p-4">
+        <div className="rounded-md border border-yellow-400 bg-yellow-50 p-4">
           <div className="flex items-center">
             <svg
-              className="h-5 w-5 text-primary"
+              className="h-5 w-5 text-yellow-600"
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -317,8 +316,8 @@ export function LobbyistExpenseReportForm({
           }
           className={`rounded-md p-4 ${
             message.type === "success"
-              ? "border border-success/30 bg-success/10 text-success-foreground"
-              : "border border-red-200 bg-destructive/10 text-red-800"
+              ? "border-success/30 bg-success/10 text-success-foreground border"
+              : "bg-destructive/10 border border-red-200 text-red-800"
           }`}
         >
           <div className="flex">
@@ -392,7 +391,7 @@ export function LobbyistExpenseReportForm({
               id="quarter"
               value={quarter}
               onChange={(e) => setQuarter(e.target.value)}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             >
               <option value="Q1">Q1 (Jan-Mar) - Due April 15</option>
               <option value="Q2">Q2 (Apr-Jun) - Due July 15</option>
@@ -412,7 +411,7 @@ export function LobbyistExpenseReportForm({
               id="year"
               value={year}
               onChange={(e) => setYear(parseInt(e.target.value))}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             />
           </div>
         </div>
@@ -426,25 +425,27 @@ export function LobbyistExpenseReportForm({
             id="noActivity"
             checked={noActivity}
             onChange={(e) => handleNoActivityChange(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+            className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
           />
           <div className="flex-1">
             <label
               htmlFor="noActivity"
-              className="block text-base font-medium text-gray-900 cursor-pointer"
+              className="block cursor-pointer text-base font-medium text-gray-900"
             >
               No lobbying activity this quarter
             </label>
             <p className="mt-1 text-sm text-gray-600">
-              Check this box if you had no lobbying expenses during this quarter. This will
-              submit a zero-activity attestation and you won't need to add any expense items.
+              Check this box if you had no lobbying expenses during this
+              quarter. This will submit a zero-activity attestation and you
+              won't need to add any expense items.
             </p>
             {noActivity && (
-              <div className="mt-3 rounded-md bg-primary/10 p-3">
-                <p className="text-sm text-primary">
-                  <strong>Attestation:</strong> By checking this box and submitting this report,
-                  you are attesting under penalty of law that you had no lobbying-related food,
-                  refreshment, or entertainment expenses over $50 for any public official during
+              <div className="bg-primary/10 mt-3 rounded-md p-3">
+                <p className="text-primary text-sm">
+                  <strong>Attestation:</strong> By checking this box and
+                  submitting this report, you are attesting under penalty of law
+                  that you had no lobbying-related food, refreshment, or
+                  entertainment expenses over $50 for any public official during
                   this quarter.
                 </p>
               </div>
@@ -460,46 +461,46 @@ export function LobbyistExpenseReportForm({
             Add Expenses
           </h3>
 
-        <div className="mb-6">
-          <label className="mb-3 block text-sm font-semibold text-gray-700">
-            Choose Input Method:
-          </label>
-          <div className="flex space-x-2">
-            <button
-              type="button"
-              onClick={() => setMode("manual")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "manual"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Manual Entry
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("csv")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "csv"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              CSV Upload
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("paste")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "paste"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Bulk Paste
-            </button>
+          <div className="mb-6">
+            <label className="mb-3 block text-sm font-semibold text-gray-700">
+              Choose Input Method:
+            </label>
+            <div className="flex space-x-2">
+              <button
+                type="button"
+                onClick={() => setMode("manual")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "manual"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                Manual Entry
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("csv")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "csv"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                CSV Upload
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("paste")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "paste"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                Bulk Paste
+              </button>
+            </div>
           </div>
-        </div>
 
           {/* Mode-specific content */}
           {mode === "manual" && <ManualEntryMode onAdd={handleAddExpenses} />}
@@ -551,7 +552,7 @@ export function LobbyistExpenseReportForm({
                     <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-900">
                       {expense.officialName}
                       {expense.isEstimate && (
-                        <span className="ml-2 text-xs text-primary">
+                        <span className="text-primary ml-2 text-xs">
                           (Est.)
                         </span>
                       )}
@@ -582,8 +583,8 @@ export function LobbyistExpenseReportForm({
             </table>
           </div>
 
-          <div className="mt-6 rounded-md bg-primary/10 p-4">
-            <p className="text-sm text-primary">
+          <div className="bg-primary/10 mt-6 rounded-md p-4">
+            <p className="text-primary text-sm">
               <strong>Note:</strong> Only itemize expenses over $50 paid to or
               for any public official. Total includes all food, refreshments,
               and entertainment expenses related to lobbying activities.
@@ -650,7 +651,7 @@ export function LobbyistExpenseReportForm({
           onClick={handleSubmit}
           disabled={isSubmitting || (!noActivity && expenses.length === 0)}
           data-testid="submit-report-button"
-          className="flex items-center space-x-2 rounded-md bg-success px-6 py-2 text-white hover:bg-success disabled:cursor-not-allowed disabled:bg-gray-300"
+          className="bg-success hover:bg-success flex items-center space-x-2 rounded-md px-6 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-300"
         >
           {isSubmitting ? (
             <>
@@ -677,7 +678,9 @@ export function LobbyistExpenseReportForm({
               <span>Submitting...</span>
             </>
           ) : (
-            <span>{noActivity ? "Submit Zero-Activity Report" : "Submit Report"}</span>
+            <span>
+              {noActivity ? "Submit Zero-Activity Report" : "Submit Report"}
+            </span>
           )}
         </button>
       </div>

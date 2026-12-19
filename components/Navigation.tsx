@@ -273,7 +273,7 @@ export function Navigation({ user }: NavigationProps) {
   return (
     <>
       {/* Main Navigation */}
-      <nav className="sticky top-0 z-50 border-b bg-primary shadow-sm">
+      <nav className="bg-primary sticky top-0 z-50 border-b shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Left side - Logo and nav items */}
@@ -291,7 +291,7 @@ export function Navigation({ user }: NavigationProps) {
                   className="h-9 w-auto"
                   priority
                 />
-                <span className="hidden lg:inline border-l border-white/30 pl-3">
+                <span className="hidden border-l border-white/30 pl-3 lg:inline">
                   Accountability Portal
                 </span>
               </Link>
@@ -540,7 +540,7 @@ export function Navigation({ user }: NavigationProps) {
                           onClick={() => {
                             window.location.href = "/auth/signout";
                           }}
-                          className="flex w-full items-center space-x-2 px-4 py-2 text-left text-sm text-destructive hover:bg-destructive/10"
+                          className="text-destructive hover:bg-destructive/10 flex w-full items-center space-x-2 px-4 py-2 text-left text-sm"
                         >
                           <LogOut className="h-4 w-4" />
                           <span>Sign Out</span>

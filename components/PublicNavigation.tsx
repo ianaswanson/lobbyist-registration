@@ -91,7 +91,7 @@ export function PublicNavigation({ user }: PublicNavigationProps) {
   const isActive = (href: string) => pathname.startsWith(href);
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-primary shadow-sm">
+    <nav className="bg-primary sticky top-0 z-50 border-b shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Left side - Logo and nav items */}
@@ -109,7 +109,7 @@ export function PublicNavigation({ user }: PublicNavigationProps) {
                 className="h-9 w-auto"
                 priority
               />
-              <span className="hidden lg:inline border-l border-white/30 pl-3">
+              <span className="hidden border-l border-white/30 pl-3 lg:inline">
                 Accountability Portal
               </span>
             </Link>
@@ -164,7 +164,7 @@ export function PublicNavigation({ user }: PublicNavigationProps) {
                 {/* User is authenticated - show dashboard link */}
                 <Link
                   href="/dashboard"
-                  className="rounded-md bg-white px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-white/90"
+                  className="text-primary rounded-md bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-white/90"
                 >
                   Dashboard
                 </Link>
@@ -174,7 +174,7 @@ export function PublicNavigation({ user }: PublicNavigationProps) {
                 {/* User is not authenticated - show sign in link */}
                 <Link
                   href="/auth/signin"
-                  className="rounded-md bg-white px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-white/90"
+                  className="text-primary rounded-md bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-white/90"
                 >
                   Sign In
                 </Link>

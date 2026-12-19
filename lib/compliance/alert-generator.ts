@@ -221,12 +221,7 @@ async function detectMissingFields(): Promise<AlertResult[]> {
   // Check for expense line items with missing/empty fields
   const incompleteLineItems = await prisma.expenseLineItem.findMany({
     where: {
-      OR: [
-        { officialName: "" },
-        { payee: "" },
-        { purpose: "" },
-        { amount: 0 },
-      ],
+      OR: [{ officialName: "" }, { payee: "" }, { purpose: "" }, { amount: 0 }],
     },
     select: {
       id: true,

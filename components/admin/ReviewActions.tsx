@@ -63,7 +63,7 @@ export function ReviewActions({
           </label>
           <textarea
             rows={3}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             placeholder="Explain why this is being rejected..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -100,7 +100,7 @@ export function ReviewActions({
           </label>
           <textarea
             rows={3}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+            className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             placeholder="What clarification is needed..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
@@ -132,7 +132,7 @@ export function ReviewActions({
     <div className="flex justify-end space-x-3">
       <button
         type="button"
-        className="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive/10"
+        className="text-destructive hover:bg-destructive/10 rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium"
         onClick={handleRejectClick}
       >
         Reject
@@ -140,7 +140,7 @@ export function ReviewActions({
       {onRequestClarification && (
         <button
           type="button"
-          className="rounded-md border border-yellow-300 bg-white px-4 py-2 text-sm font-medium text-yellow-700 hover:bg-primary/10"
+          className="hover:bg-primary/10 rounded-md border border-yellow-300 bg-white px-4 py-2 text-sm font-medium text-yellow-700"
           onClick={handleClarifyClick}
         >
           Request Clarification
@@ -148,7 +148,7 @@ export function ReviewActions({
       )}
       <button
         type="button"
-        className="rounded-md bg-success px-4 py-2 text-sm font-medium text-white hover:bg-success"
+        className="bg-success hover:bg-success rounded-md px-4 py-2 text-sm font-medium text-white"
         onClick={handleApprove}
       >
         Approve

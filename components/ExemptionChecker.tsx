@@ -9,7 +9,7 @@ import {
 
 export function ExemptionChecker() {
   const [formData, setFormData] = useState<ExemptionCheckData>({
-    hoursPerQuarter: 0,
+    hoursPerQuarter: undefined as any, // Start empty for better UX
     isNewsMedia: false,
     isGovernmentOfficial: false,
     isPublicTestimonyOnly: false,
@@ -27,7 +27,7 @@ export function ExemptionChecker() {
 
   const handleReset = () => {
     setFormData({
-      hoursPerQuarter: 0,
+      hoursPerQuarter: undefined as any,
       isNewsMedia: false,
       isGovernmentOfficial: false,
       isPublicTestimonyOnly: false,
@@ -40,11 +40,11 @@ export function ExemptionChecker() {
   return (
     <div className="space-y-6">
       {/* Informational Header */}
-      <div className="rounded-lg border-2 border-blue-200 bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-lg border-2 border-blue-200 p-4">
         <h3 className="mb-2 font-semibold text-blue-900">
           Do I Need to Register as a Lobbyist?
         </h3>
-        <p className="text-sm text-primary">
+        <p className="text-primary text-sm">
           Use this tool to determine if you are required to register as a
           lobbyist under Multnomah County ordinance. Answer the questions below
           honestly to see if any exemptions apply to your situation.
@@ -73,14 +73,17 @@ export function ExemptionChecker() {
               required
               min="0"
               step="0.5"
-              value={formData.hoursPerQuarter}
+              value={formData.hoursPerQuarter ?? ""}
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  hoursPerQuarter: parseFloat(e.target.value) || 0,
+                  hoursPerQuarter:
+                    e.target.value === ""
+                      ? (undefined as any)
+                      : parseFloat(e.target.value),
                 })
               }
-              className="block w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
               placeholder="e.g., 15"
             />
           </div>
@@ -107,7 +110,7 @@ export function ExemptionChecker() {
                 onChange={(e) =>
                   setFormData({ ...formData, isNewsMedia: e.target.checked })
                 }
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
               />
               <div>
                 <div className="font-medium text-gray-900">I am news media</div>
@@ -129,7 +132,7 @@ export function ExemptionChecker() {
                     isGovernmentOfficial: e.target.checked,
                   })
                 }
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
               />
               <div>
                 <div className="font-medium text-gray-900">
@@ -153,7 +156,7 @@ export function ExemptionChecker() {
                     isPublicTestimonyOnly: e.target.checked,
                   })
                 }
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
               />
               <div>
                 <div className="font-medium text-gray-900">
@@ -177,7 +180,7 @@ export function ExemptionChecker() {
                     isRespondingToCountyRequest: e.target.checked,
                   })
                 }
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
               />
               <div>
                 <div className="font-medium text-gray-900">
@@ -201,7 +204,7 @@ export function ExemptionChecker() {
                     isAdvisoryCommitteeMember: e.target.checked,
                   })
                 }
-                className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
               />
               <div>
                 <div className="font-medium text-gray-900">
@@ -229,7 +232,7 @@ export function ExemptionChecker() {
           )}
           <button
             type="submit"
-            className="rounded-md bg-primary px-6 py-2 text-white hover:bg-primary"
+            className="bg-primary hover:bg-primary rounded-md px-6 py-2 text-white"
           >
             Check My Status
           </button>
@@ -242,7 +245,7 @@ export function ExemptionChecker() {
           className={`rounded-lg border-2 p-6 ${
             result.isExempt
               ? "border-success/30 bg-success/10"
-              : "border-orange-200 bg-primary/10"
+              : "bg-primary/10 border-orange-200"
           }`}
         >
           <div className="flex items-start space-x-3">

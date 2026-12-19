@@ -293,7 +293,7 @@ export function ContractExceptionsClient() {
           className={`mb-6 ${
             message.type === "success"
               ? "border-success/30 bg-success/10"
-              : "border-red-200 bg-destructive/10"
+              : "bg-destructive/10 border-red-200"
           }`}
         >
           <AlertCircle
@@ -303,7 +303,9 @@ export function ContractExceptionsClient() {
           />
           <AlertTitle
             className={
-              message.type === "success" ? "text-success-foreground" : "text-red-800"
+              message.type === "success"
+                ? "text-success-foreground"
+                : "text-red-800"
             }
           >
             {message.type === "success" ? "Success" : "Error"}
@@ -319,8 +321,8 @@ export function ContractExceptionsClient() {
       )}
 
       {/* Info Alert */}
-      <Alert className="mb-6 border-blue-200 bg-primary/10">
-        <FileCheck className="h-4 w-4 text-primary" />
+      <Alert className="bg-primary/10 mb-6 border-blue-200">
+        <FileCheck className="text-primary h-4 w-4" />
         <AlertTitle className="text-primary">
           Contract Regulation (§9.230)
         </AlertTitle>
@@ -434,9 +436,9 @@ export function ContractExceptionsClient() {
                           onClick={() => handleTogglePosted(exception)}
                         >
                           {exception.publiclyPostedDate ? (
-                            <XCircle className="h-4 w-4 text-primary" />
+                            <XCircle className="text-primary h-4 w-4" />
                           ) : (
-                            <CheckCircle2 className="h-4 w-4 text-success" />
+                            <CheckCircle2 className="text-success h-4 w-4" />
                           )}
                         </Button>
                         <Button
@@ -444,7 +446,7 @@ export function ContractExceptionsClient() {
                           size="sm"
                           onClick={() => handleDelete(exception.id)}
                         >
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="text-destructive h-4 w-4" />
                         </Button>
                       </div>
                     </TableCell>
@@ -472,8 +474,8 @@ export function ContractExceptionsClient() {
 
           <div className="space-y-4">
             {/* Alert about requirements */}
-            <Alert className="border-orange-200 bg-primary/10">
-              <AlertCircle className="h-4 w-4 text-primary" />
+            <Alert className="bg-primary/10 border-orange-200">
+              <AlertCircle className="text-primary h-4 w-4" />
               <AlertTitle className="text-orange-800">
                 Legal Requirements
               </AlertTitle>

@@ -130,7 +130,7 @@ export function LobbyistRegistrationWizard({
                   step === currentStep
                     ? "border-primary bg-primary text-white"
                     : step < currentStep
-                      ? "border-green-600 bg-success text-white"
+                      ? "bg-success border-green-600 text-white"
                       : "border-gray-300 bg-white text-gray-500"
                 }`}
               >
@@ -164,22 +164,22 @@ export function LobbyistRegistrationWizard({
         </div>
         <div className="mt-4 flex justify-between text-xs text-gray-600">
           <span
-            className={currentStep === 1 ? "font-semibold text-primary" : ""}
+            className={currentStep === 1 ? "text-primary font-semibold" : ""}
           >
             Personal Info
           </span>
           <span
-            className={currentStep === 2 ? "font-semibold text-primary" : ""}
+            className={currentStep === 2 ? "text-primary font-semibold" : ""}
           >
             Employer
           </span>
           <span
-            className={currentStep === 3 ? "font-semibold text-primary" : ""}
+            className={currentStep === 3 ? "text-primary font-semibold" : ""}
           >
             Documents
           </span>
           <span
-            className={currentStep === 4 ? "font-semibold text-primary" : ""}
+            className={currentStep === 4 ? "text-primary font-semibold" : ""}
           >
             Review
           </span>
@@ -193,7 +193,7 @@ export function LobbyistRegistrationWizard({
             className={`${
               message.type === "success"
                 ? "border-success/30 bg-success/10"
-                : "border-red-200 bg-destructive/10"
+                : "bg-destructive/10 border-red-200"
             }`}
           >
             <AlertCircle
@@ -203,7 +203,9 @@ export function LobbyistRegistrationWizard({
             />
             <AlertTitle
               className={
-                message.type === "success" ? "text-success-foreground" : "text-red-800"
+                message.type === "success"
+                  ? "text-success-foreground"
+                  : "text-red-800"
               }
             >
               {message.type === "success" ? "Success" : "Error"}

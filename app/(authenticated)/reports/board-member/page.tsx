@@ -114,7 +114,7 @@ export default async function BoardMemberReportsPage() {
             <div className="flex gap-2">
               <a
                 href="/board-member/calendar"
-                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary"
+                className="bg-primary hover:bg-primary rounded-md px-4 py-2 text-sm font-medium text-white"
               >
                 Add Calendar & Receipts
               </a>

@@ -81,7 +81,6 @@ export function EmployerExpenseReportForm({
 
           // Check if we have a report
           if (report) {
-
             // Transform line items to match our ExpenseLineItem type
             if (report.lineItems && report.lineItems.length > 0) {
               const transformedExpenses = report.lineItems.map((item: any) => ({
@@ -100,15 +99,14 @@ export function EmployerExpenseReportForm({
             }
 
             // Transform lobbyist payments (handle both PascalCase from Prisma and camelCase from mapping)
-            const payments = report.EmployerLobbyistPayment || report.lobbyistPayments;
+            const payments =
+              report.EmployerLobbyistPayment || report.lobbyistPayments;
             if (payments && payments.length > 0) {
-              const transformedPayments = payments.map(
-                (payment: any) => ({
-                  id: payment.id,
-                  lobbyistName: payment.Lobbyist?.name || payment.lobbyist?.name,
-                  amountPaid: payment.amountPaid,
-                })
-              );
+              const transformedPayments = payments.map((payment: any) => ({
+                id: payment.id,
+                lobbyistName: payment.Lobbyist?.name || payment.lobbyist?.name,
+                amountPaid: payment.amountPaid,
+              }));
 
               setLobbyistPayments(transformedPayments);
             } else {
@@ -314,7 +312,7 @@ export function EmployerExpenseReportForm({
               id="quarter"
               value={quarter}
               onChange={(e) => setQuarter(e.target.value)}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             >
               <option value="Q1">Q1 (Jan-Mar) - Due April 15</option>
               <option value="Q2">Q2 (Apr-Jun) - Due July 15</option>
@@ -334,7 +332,7 @@ export function EmployerExpenseReportForm({
               id="year"
               value={year}
               onChange={(e) => setYear(parseInt(e.target.value))}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
+              className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
             />
           </div>
         </div>
@@ -348,26 +346,27 @@ export function EmployerExpenseReportForm({
             id="noActivity"
             checked={noActivity}
             onChange={(e) => handleNoActivityChange(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+            className="text-primary focus:ring-primary mt-1 h-4 w-4 rounded border-gray-300"
           />
           <div className="flex-1">
             <label
               htmlFor="noActivity"
-              className="block text-base font-medium text-gray-900 cursor-pointer"
+              className="block cursor-pointer text-base font-medium text-gray-900"
             >
               No payments to lobbyists this quarter
             </label>
             <p className="mt-1 text-sm text-gray-600">
-              Check this box if you made no payments to registered lobbyists and had no
-              lobbying-related expenses during this quarter. This will submit a zero-activity
-              attestation.
+              Check this box if you made no payments to registered lobbyists and
+              had no lobbying-related expenses during this quarter. This will
+              submit a zero-activity attestation.
             </p>
             {noActivity && (
-              <div className="mt-3 rounded-md bg-primary/10 p-3">
-                <p className="text-sm text-primary">
-                  <strong>Attestation:</strong> By checking this box and submitting this report,
-                  you are attesting under penalty of law that you made no payments to registered
-                  lobbyists and had no lobbying-related expenses during this quarter.
+              <div className="bg-primary/10 mt-3 rounded-md p-3">
+                <p className="text-primary text-sm">
+                  <strong>Attestation:</strong> By checking this box and
+                  submitting this report, you are attesting under penalty of law
+                  that you made no payments to registered lobbyists and had no
+                  lobbying-related expenses during this quarter.
                 </p>
               </div>
             )}
@@ -381,116 +380,122 @@ export function EmployerExpenseReportForm({
           <h3 className="mb-4 text-lg font-semibold text-gray-900">
             Payments to Registered Lobbyists
           </h3>
-        <p className="mb-4 text-sm text-gray-600">
-          Report all payments made to registered lobbyists for lobbying services
-          during this quarter.
-        </p>
+          <p className="mb-4 text-sm text-gray-600">
+            Report all payments made to registered lobbyists for lobbying
+            services during this quarter.
+          </p>
 
-        {/* Add Payment Form */}
-        <form onSubmit={handleAddPayment} className="mb-6 space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="lobbyistName"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Lobbyist Name <span className="text-destructive">*</span>
-              </label>
-              <input
-                type="text"
-                id="lobbyistName"
-                required
-                value={newPayment.lobbyistName}
-                onChange={(e) =>
-                  setNewPayment({ ...newPayment, lobbyistName: e.target.value })
-                }
-                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-primary focus:ring-primary focus:outline-none"
-                placeholder="Jane Smith"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="amountPaid"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Amount Paid <span className="text-destructive">*</span>
-              </label>
-              <div className="relative mt-1">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <span className="text-gray-500 sm:text-sm">$</span>
-                </div>
+          {/* Add Payment Form */}
+          <form onSubmit={handleAddPayment} className="mb-6 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="lobbyistName"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  Lobbyist Name <span className="text-destructive">*</span>
+                </label>
                 <input
-                  type="number"
-                  id="amountPaid"
+                  type="text"
+                  id="lobbyistName"
                   required
-                  min="0"
-                  step="0.01"
-                  value={newPayment.amountPaid}
+                  value={newPayment.lobbyistName}
                   onChange={(e) =>
-                    setNewPayment({ ...newPayment, amountPaid: e.target.value })
+                    setNewPayment({
+                      ...newPayment,
+                      lobbyistName: e.target.value,
+                    })
                   }
-                  className="block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:border-primary focus:ring-primary focus:outline-none"
-                  placeholder="5000.00"
+                  className="focus:border-primary focus:ring-primary mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none"
+                  placeholder="Jane Smith"
                 />
               </div>
+              <div>
+                <label
+                  htmlFor="amountPaid"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  Amount Paid <span className="text-destructive">*</span>
+                </label>
+                <div className="relative mt-1">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                    <span className="text-gray-500 sm:text-sm">$</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="amountPaid"
+                    required
+                    min="0"
+                    step="0.01"
+                    value={newPayment.amountPaid}
+                    onChange={(e) =>
+                      setNewPayment({
+                        ...newPayment,
+                        amountPaid: e.target.value,
+                      })
+                    }
+                    className="focus:border-primary focus:ring-primary block w-full rounded-md border border-gray-300 py-2 pr-3 pl-7 focus:outline-none"
+                    placeholder="5000.00"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              className="rounded-md bg-primary px-4 py-2 text-white hover:bg-primary"
-            >
-              Add Lobbyist Payment
-            </button>
-          </div>
-        </form>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                className="bg-primary hover:bg-primary rounded-md px-4 py-2 text-white"
+              >
+                Add Lobbyist Payment
+              </button>
+            </div>
+          </form>
 
-        {/* Payments List */}
-        {lobbyistPayments.length > 0 && (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-3 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
-                    Lobbyist Name
-                  </th>
-                  <th className="px-3 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
-                    Amount Paid
-                  </th>
-                  <th className="px-3 py-3"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
-                {lobbyistPayments.map((payment) => (
-                  <tr key={payment.id} className="hover:bg-gray-50">
-                    <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-900">
-                      {payment.lobbyistName}
-                    </td>
-                    <td className="px-3 py-4 text-sm font-medium whitespace-nowrap text-gray-900">
-                      ${payment.amountPaid.toFixed(2)}
-                    </td>
-                    <td className="px-3 py-4 text-right text-sm whitespace-nowrap">
-                      <button
-                        onClick={() => handleRemovePayment(payment.id)}
-                        className="text-destructive hover:text-red-900"
-                      >
-                        Remove
-                      </button>
-                    </td>
+          {/* Payments List */}
+          {lobbyistPayments.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-3 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
+                      Lobbyist Name
+                    </th>
+                    <th className="px-3 py-3 text-left text-xs font-medium tracking-wider text-gray-500 uppercase">
+                      Amount Paid
+                    </th>
+                    <th className="px-3 py-3"></th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="mt-4 flex items-center justify-between rounded-md bg-primary/10 p-4">
-              <span className="text-sm font-medium text-blue-900">
-                Total Lobbyist Payments:
-              </span>
-              <span className="text-lg font-bold text-blue-900">
-                ${totalPayments.toFixed(2)}
-              </span>
+                </thead>
+                <tbody className="divide-y divide-gray-200 bg-white">
+                  {lobbyistPayments.map((payment) => (
+                    <tr key={payment.id} className="hover:bg-gray-50">
+                      <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-900">
+                        {payment.lobbyistName}
+                      </td>
+                      <td className="px-3 py-4 text-sm font-medium whitespace-nowrap text-gray-900">
+                        ${payment.amountPaid.toFixed(2)}
+                      </td>
+                      <td className="px-3 py-4 text-right text-sm whitespace-nowrap">
+                        <button
+                          onClick={() => handleRemovePayment(payment.id)}
+                          className="text-destructive hover:text-red-900"
+                        >
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="bg-primary/10 mt-4 flex items-center justify-between rounded-md p-4">
+                <span className="text-sm font-medium text-blue-900">
+                  Total Lobbyist Payments:
+                </span>
+                <span className="text-lg font-bold text-blue-900">
+                  ${totalPayments.toFixed(2)}
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          )}
         </div>
       )}
 
@@ -500,50 +505,50 @@ export function EmployerExpenseReportForm({
           <h3 className="mb-4 text-lg font-semibold text-gray-900">
             Lobbying Expenses (Food, Refreshments, Entertainment)
           </h3>
-        <p className="mb-4 text-sm text-gray-600">
-          Itemize expenses over $50 paid to or for any public official.
-        </p>
+          <p className="mb-4 text-sm text-gray-600">
+            Itemize expenses over $50 paid to or for any public official.
+          </p>
 
-        <div className="mb-6">
-          <label className="mb-3 block text-sm font-semibold text-gray-700">
-            Choose Input Method:
-          </label>
-          <div className="flex space-x-2">
-            <button
-              type="button"
-              onClick={() => setMode("manual")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "manual"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Manual Entry
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("csv")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "csv"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              CSV Upload
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("paste")}
-              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-                mode === "paste"
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              Bulk Paste
-            </button>
+          <div className="mb-6">
+            <label className="mb-3 block text-sm font-semibold text-gray-700">
+              Choose Input Method:
+            </label>
+            <div className="flex space-x-2">
+              <button
+                type="button"
+                onClick={() => setMode("manual")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "manual"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                Manual Entry
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("csv")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "csv"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                CSV Upload
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("paste")}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  mode === "paste"
+                    ? "bg-primary text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                Bulk Paste
+              </button>
+            </div>
           </div>
-        </div>
 
           {/* Mode-specific content */}
           {mode === "manual" && <ManualEntryMode onAdd={handleAddExpenses} />}
@@ -587,7 +592,7 @@ export function EmployerExpenseReportForm({
                     <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-900">
                       {expense.officialName}
                       {expense.isEstimate && (
-                        <span className="ml-2 text-xs text-primary">
+                        <span className="text-primary ml-2 text-xs">
                           (Est.)
                         </span>
                       )}
@@ -618,11 +623,11 @@ export function EmployerExpenseReportForm({
             </table>
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-md bg-primary/10 p-4">
-            <span className="text-sm font-medium text-primary">
+          <div className="bg-primary/10 mt-4 flex items-center justify-between rounded-md p-4">
+            <span className="text-primary text-sm font-medium">
               Total Expenses:
             </span>
-            <span className="text-lg font-bold text-primary">
+            <span className="text-primary text-lg font-bold">
               ${totalExpenses.toFixed(2)}
             </span>
           </div>
@@ -655,8 +660,8 @@ export function EmployerExpenseReportForm({
             </div>
           </div>
 
-          <div className="mt-6 rounded-md bg-primary/10 p-4">
-            <p className="text-sm text-primary">
+          <div className="bg-primary/10 mt-6 rounded-md p-4">
+            <p className="text-primary text-sm">
               <strong>Note:</strong> Total includes all payments to registered
               lobbyists and itemized expenses over $50 paid to or for any public
               official for food, refreshments, and entertainment.
@@ -683,11 +688,11 @@ export function EmployerExpenseReportForm({
 
       {/* Unsaved Changes Warning */}
       {hasUnsavedChanges && (
-        <div className="rounded-lg border-2 border-yellow-200 bg-primary/10 p-4 shadow-sm">
+        <div className="rounded-lg border-2 border-yellow-400 bg-yellow-50 p-4 shadow-sm">
           <div className="flex items-start">
             <div className="flex-shrink-0">
               <svg
-                className="h-5 w-5 text-primary"
+                className="h-5 w-5 text-yellow-600"
                 viewBox="0 0 20 20"
                 fill="currentColor"
               >
@@ -716,8 +721,8 @@ export function EmployerExpenseReportForm({
         <div
           className={`rounded-lg p-4 ${
             message.type === "success"
-              ? "border border-success/30 bg-success/10 text-success-foreground"
-              : "border border-red-200 bg-destructive/10 text-red-800"
+              ? "border-success/30 bg-success/10 text-success-foreground border"
+              : "bg-destructive/10 border border-red-200 text-red-800"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -747,9 +752,11 @@ export function EmployerExpenseReportForm({
           onClick={handleSubmit}
           disabled={
             isLoading ||
-            (!noActivity && lobbyistPayments.length === 0 && expenses.length === 0)
+            (!noActivity &&
+              lobbyistPayments.length === 0 &&
+              expenses.length === 0)
           }
-          className="flex items-center space-x-2 rounded-md bg-success px-6 py-2 text-white hover:bg-success disabled:cursor-not-allowed disabled:bg-gray-300"
+          className="bg-success hover:bg-success flex items-center space-x-2 rounded-md px-6 py-2 text-white disabled:cursor-not-allowed disabled:bg-gray-300"
         >
           {isLoading && (
             <svg
@@ -773,7 +780,13 @@ export function EmployerExpenseReportForm({
               ></path>
             </svg>
           )}
-          <span>{isLoading ? "Submitting..." : noActivity ? "Submit Zero-Activity Report" : "Submit Report"}</span>
+          <span>
+            {isLoading
+              ? "Submitting..."
+              : noActivity
+                ? "Submit Zero-Activity Report"
+                : "Submit Report"}
+          </span>
         </button>
       </div>
     </div>

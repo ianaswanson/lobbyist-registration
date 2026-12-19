@@ -24,7 +24,7 @@ export default function AuthErrorPage() {
         </p>
         <a
           href="/auth/signin"
-          className="inline-block w-full rounded-md bg-primary px-4 py-2 text-white hover:bg-primary"
+          className="bg-primary hover:bg-primary inline-block w-full rounded-md px-4 py-2 text-white"
         >
           Back to Sign In
         </a>

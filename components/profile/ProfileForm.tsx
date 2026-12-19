@@ -62,13 +62,13 @@ export function ProfileForm({ defaultValues, onSuccess }: ProfileFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="rounded-md bg-red-50 border border-red-200 p-4">
+        <div className="rounded-md border border-red-200 bg-red-50 p-4">
           <p className="text-sm text-red-800">{error}</p>
         </div>
       )}
 
       {success && (
-        <div className="rounded-md bg-green-50 border border-green-200 p-4">
+        <div className="rounded-md border border-green-200 bg-green-50 p-4">
           <p className="text-sm text-green-800">{success}</p>
         </div>
       )}
@@ -81,7 +81,7 @@ export function ProfileForm({ defaultValues, onSuccess }: ProfileFormProps) {
           type="email"
           value={defaultValues.email}
           disabled
-          className="bg-gray-50 cursor-not-allowed"
+          className="cursor-not-allowed bg-gray-50"
         />
         <p className="text-xs text-gray-500">
           Email cannot be changed. Contact an administrator if you need to

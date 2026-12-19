@@ -119,7 +119,7 @@ export default async function PublicLobbyistDetailPage({ params }: PageProps) {
         <div className="mb-6">
           <Link
             href="/search"
-            className="mb-4 inline-flex items-center text-sm font-medium text-primary hover:text-primary"
+            className="text-primary hover:text-primary mb-4 inline-flex items-center text-sm font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Search
@@ -216,7 +216,10 @@ export default async function PublicLobbyistDetailPage({ params }: PageProps) {
             <div className="px-4 py-5 sm:p-6">
               <div className="space-y-6">
                 {lobbyist.LobbyistEmployer.map((employment) => (
-                  <div key={employment.id} className="border-l-4 border-primary pl-4">
+                  <div
+                    key={employment.id}
+                    className="border-primary border-l-4 pl-4"
+                  >
                     <h4 className="text-base font-semibold text-gray-900">
                       {employment.Employer.name}
                     </h4>
@@ -319,15 +322,15 @@ export default async function PublicLobbyistDetailPage({ params }: PageProps) {
         )}
 
         {/* Public Record Notice */}
-        <div className="rounded-lg border border-blue-200 bg-primary/10 p-6">
+        <div className="bg-primary/10 rounded-lg border border-blue-200 p-6">
           <h3 className="mb-2 text-sm font-semibold text-blue-900">
             Public Record Notice
           </h3>
-          <p className="text-sm text-primary">
-            This information is a public record under Multnomah County ordinance.
-            Data is updated quarterly and reflects information submitted by
-            registered lobbyists. For questions or corrections, please contact the
-            County Administrator's office.
+          <p className="text-primary text-sm">
+            This information is a public record under Multnomah County
+            ordinance. Data is updated quarterly and reflects information
+            submitted by registered lobbyists. For questions or corrections,
+            please contact the County Administrator's office.
           </p>
         </div>
       </main>

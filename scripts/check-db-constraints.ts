@@ -1,7 +1,7 @@
-import { prisma } from '../lib/db';
+import { prisma } from "../lib/db";
 
 async function checkConstraints() {
-  console.log('\n=== DATABASE CONSTRAINT ANALYSIS ===\n');
+  console.log("\n=== DATABASE CONSTRAINT ANALYSIS ===\n");
 
   // Check actual database constraints
   const constraints = await prisma.$queryRaw<any[]>`
@@ -17,11 +17,13 @@ async function checkConstraints() {
     ORDER BY t.relname, c.conname;
   `;
 
-  console.log('Current Database Constraints:');
+  console.log("Current Database Constraints:");
   console.table(constraints);
 
   // Check for reports with same lobbyist/quarter/year
-  console.log('\n=== DUPLICATE LOBBYIST REPORTS (same lobbyist/quarter/year) ===\n');
+  console.log(
+    "\n=== DUPLICATE LOBBYIST REPORTS (same lobbyist/quarter/year) ===\n"
+  );
   const lobbyistDupes = await prisma.$queryRaw<any[]>`
     SELECT
         "lobbyistId",
@@ -38,14 +40,16 @@ async function checkConstraints() {
   `;
 
   if (lobbyistDupes.length === 0) {
-    console.log('✅ No duplicate lobbyist reports found');
+    console.log("✅ No duplicate lobbyist reports found");
   } else {
-    console.log('⚠️  Found duplicate lobbyist reports:');
+    console.log("⚠️  Found duplicate lobbyist reports:");
     console.table(lobbyistDupes);
   }
 
   // Check for reports with same employer/quarter/year
-  console.log('\n=== DUPLICATE EMPLOYER REPORTS (same employer/quarter/year) ===\n');
+  console.log(
+    "\n=== DUPLICATE EMPLOYER REPORTS (same employer/quarter/year) ===\n"
+  );
   const employerDupes = await prisma.$queryRaw<any[]>`
     SELECT
         "employerId",
@@ -62,14 +66,14 @@ async function checkConstraints() {
   `;
 
   if (employerDupes.length === 0) {
-    console.log('✅ No duplicate employer reports found');
+    console.log("✅ No duplicate employer reports found");
   } else {
-    console.log('⚠️  Found duplicate employer reports:');
+    console.log("⚠️  Found duplicate employer reports:");
     console.table(employerDupes);
   }
 
   // Check amendment chain integrity
-  console.log('\n=== AMENDMENT CHAIN INTEGRITY ===\n');
+  console.log("\n=== AMENDMENT CHAIN INTEGRITY ===\n");
 
   const brokenChains = await prisma.$queryRaw<any[]>`
     SELECT
@@ -90,9 +94,9 @@ async function checkConstraints() {
   `;
 
   if (brokenChains.length === 0) {
-    console.log('✅ All amendment chains are valid');
+    console.log("✅ All amendment chains are valid");
   } else {
-    console.log('❌ Found broken amendment chains:');
+    console.log("❌ Found broken amendment chains:");
     console.table(brokenChains);
   }
 
@@ -100,6 +104,6 @@ async function checkConstraints() {
 }
 
 checkConstraints().catch((e) => {
-  console.error('Error:', e);
+  console.error("Error:", e);
   process.exit(1);
 });

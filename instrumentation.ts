@@ -1,9 +1,8 @@
-import * as Sentry from "@sentry/nextjs";
+// Next.js instrumentation hook for server-side initialization
+// https://nextjs.org/docs/app/building-your-application/optimizing/instrumentation
 
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    await import("./sentry.server.config");
-
     // Auto-reseed database in local development (not in Cloud Run)
     if (
       process.env.NODE_ENV === "development" &&
@@ -36,14 +35,14 @@ export async function register() {
           if (process.env.SKIP_AUTO_SEED !== "true") {
             await execAsync("npm run db:seed");
             console.log("✅ Auto-seed complete! Test accounts ready.");
-            console.log(
-              "   Lobbyist: john.doe@lobbying.com / lobbyist123"
-            );
+            console.log("   Lobbyist: john.doe@lobbying.com / lobbyist123");
             console.log("   Employer: contact@techcorp.com / employer123");
             console.log("   Admin: admin@multnomah.gov / Demo2025!Admin");
           }
         } else {
-          console.log(`✅ Database has data (${userCount} users) - skipping auto-seed`);
+          console.log(
+            `✅ Database has data (${userCount} users) - skipping auto-seed`
+          );
         }
       } catch (error) {
         console.error("⚠️  Auto-seed check failed:", error);
@@ -52,9 +51,6 @@ export async function register() {
     }
   }
 
-  if (process.env.NEXT_RUNTIME === "edge") {
-    await import("./sentry.edge.config");
-  }
+  // Note: Error tracking is handled by GCP Cloud Error Reporting
+  // which automatically captures unhandled errors from Cloud Run
 }
-
-export const onRequestError = Sentry.captureRequestError;

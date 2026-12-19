@@ -74,7 +74,7 @@ export function BoardCalendarsClient() {
     return (
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent"></div>
+          <div className="border-primary inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-r-transparent"></div>
           <p className="mt-2 text-gray-600">Loading board member data...</p>
         </div>
       </div>
@@ -83,7 +83,7 @@ export function BoardCalendarsClient() {
 
   if (error) {
     return (
-      <div className="rounded-md bg-destructive/10 p-4">
+      <div className="bg-destructive/10 rounded-md p-4">
         <p className="text-sm text-red-800">
           <strong>Error:</strong> {error}
         </p>
@@ -93,7 +93,7 @@ export function BoardCalendarsClient() {
 
   if (!data || data.boardMembers.length === 0) {
     return (
-      <div className="rounded-md bg-primary/10 p-4">
+      <div className="rounded-md border border-yellow-200 bg-yellow-50 p-4">
         <p className="text-sm text-yellow-800">
           No board member data available at this time.
         </p>
@@ -131,8 +131,8 @@ export function BoardCalendarsClient() {
                     </p>
                   )}
                 </div>
-                <div className="rounded-full bg-primary/20 p-2">
-                  <User className="h-5 w-5 text-primary" />
+                <div className="bg-primary/20 rounded-full p-2">
+                  <User className="text-primary h-5 w-5" />
                 </div>
               </div>
               <div className="mt-3 flex items-center justify-between text-xs text-gray-500">
@@ -159,7 +159,7 @@ export function BoardCalendarsClient() {
                     {currentMember.calendarEntries.length}
                   </p>
                 </div>
-                <Calendar className="h-12 w-12 text-primary" />
+                <Calendar className="text-primary h-12 w-12" />
               </div>
             </div>
 
@@ -173,7 +173,7 @@ export function BoardCalendarsClient() {
                     {currentMember.totalReceipts}
                   </p>
                 </div>
-                <DollarSign className="h-12 w-12 text-success" />
+                <DollarSign className="text-success h-12 w-12" />
               </div>
             </div>
 
@@ -232,7 +232,7 @@ export function BoardCalendarsClient() {
                           )}
                         </div>
                       </div>
-                      <span className="ml-4 rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-primary">
+                      <span className="bg-primary/20 text-primary ml-4 rounded-full px-3 py-1 text-xs font-medium">
                         {entry.quarter} {entry.year}
                       </span>
                     </div>

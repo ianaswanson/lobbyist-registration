@@ -84,7 +84,7 @@ export default async function DashboardPage() {
                 {FEATURE_FLAGS.HOUR_TRACKING && (
                   <a
                     href="/hours"
-                    className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                    className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                     aria-label="Track lobbying hours"
                   >
                     <div>
@@ -96,7 +96,7 @@ export default async function DashboardPage() {
                       </p>
                     </div>
                     <svg
-                      className="h-6 w-6 text-primary"
+                      className="text-primary h-6 w-6"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -113,7 +113,7 @@ export default async function DashboardPage() {
                 )}
                 <a
                   href="/reports/lobbyist"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="View and manage expense reports"
                 >
                   <div>
@@ -125,7 +125,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-primary"
+                    className="text-primary h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -141,7 +141,7 @@ export default async function DashboardPage() {
                 </a>
                 <a
                   href="/my-violations"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="View violations and appeals"
                 >
                   <div>
@@ -153,7 +153,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-primary"
+                    className="text-primary h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -173,7 +173,7 @@ export default async function DashboardPage() {
             {session.user?.role === "EMPLOYER" && (
               <a
                 href="/reports/employer"
-                className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                 aria-label="View and manage expense reports"
               >
                 <div>
@@ -185,7 +185,7 @@ export default async function DashboardPage() {
                   </p>
                 </div>
                 <svg
-                  className="h-6 w-6 text-primary"
+                  className="text-primary h-6 w-6"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -205,7 +205,7 @@ export default async function DashboardPage() {
               <>
                 <a
                   href="/board-member/calendar"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="Post calendar and lobbying receipts"
                 >
                   <div>
@@ -217,7 +217,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-primary"
+                    className="text-primary h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -233,7 +233,7 @@ export default async function DashboardPage() {
                 </a>
                 <a
                   href="/reports/board-member"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="View submission history"
                 >
                   <div>
@@ -245,7 +245,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-primary"
+                    className="text-primary h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -266,7 +266,7 @@ export default async function DashboardPage() {
               <>
                 <a
                   href="/admin/compliance"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-destructive hover:bg-destructive/10 focus:ring-2 focus:ring-destructive focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-destructive hover:bg-destructive/10 focus:ring-destructive flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="View compliance dashboard"
                 >
                   <div>
@@ -278,7 +278,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-destructive"
+                    className="text-destructive h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -294,7 +294,7 @@ export default async function DashboardPage() {
                 </a>
                 <a
                   href="/admin/violations"
-                  className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                  className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                   aria-label="Track violations and issue fines"
                 >
                   <div>
@@ -306,7 +306,7 @@ export default async function DashboardPage() {
                     </p>
                   </div>
                   <svg
-                    className="h-6 w-6 text-primary"
+                    className="text-primary h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -323,7 +323,7 @@ export default async function DashboardPage() {
                 {FEATURE_FLAGS.EMAIL_NOTIFICATIONS && (
                   <a
                     href="/admin/notifications"
-                    className="flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+                    className="hover:border-primary hover:bg-primary/10 focus:ring-primary flex items-center justify-between rounded-lg border border-gray-200 p-4 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none"
                     aria-label="Manage email notifications"
                   >
                     <div>
@@ -335,7 +335,7 @@ export default async function DashboardPage() {
                       </p>
                     </div>
                     <svg
-                      className="h-6 w-6 text-primary"
+                      className="text-primary h-6 w-6"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"

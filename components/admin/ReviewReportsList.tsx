@@ -116,8 +116,8 @@ export function ReviewReportsList({
         <div
           className={`rounded-lg p-4 ${
             message.type === "success"
-              ? "border border-success/30 bg-success/10 text-success-foreground"
-              : "border border-red-200 bg-destructive/10 text-red-800"
+              ? "border-success/30 bg-success/10 text-success-foreground border"
+              : "bg-destructive/10 border border-red-200 text-red-800"
           }`}
         >
           <div className="flex items-center justify-between">

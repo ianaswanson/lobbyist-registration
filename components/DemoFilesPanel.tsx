@@ -168,12 +168,12 @@ export function DemoFilesPanel({ page }: DemoFilesPanelProps) {
                     {isBulkPaste ? (
                       <div className="flex flex-shrink-0 items-center gap-1">
                         {isCopied ? (
-                          <span className="text-xs font-medium text-success">
+                          <span className="text-success text-xs font-medium">
                             Copied!
                           </span>
                         ) : null}
                         <svg
-                          className="h-5 w-5 text-success"
+                          className="text-success h-5 w-5"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -189,7 +189,7 @@ export function DemoFilesPanel({ page }: DemoFilesPanelProps) {
                       </div>
                     ) : (
                       <svg
-                        className="h-5 w-5 flex-shrink-0 text-success"
+                        className="text-success h-5 w-5 flex-shrink-0"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -234,8 +234,8 @@ export function DemoFilesPanel({ page }: DemoFilesPanelProps) {
 
             <div className="border-t border-gray-200 bg-gray-50 px-4 py-3">
               <p className="text-xs text-gray-600">
-                <strong>Tip:</strong> Download CSV files or copy bulk paste
-                data to clipboard, then use CSV Upload or Bulk Paste to import.
+                <strong>Tip:</strong> Download CSV files or copy bulk paste data
+                to clipboard, then use CSV Upload or Bulk Paste to import.
               </p>
             </div>
           </div>
@@ -244,7 +244,7 @@ export function DemoFilesPanel({ page }: DemoFilesPanelProps) {
         {/* Toggle button */}
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="flex items-center gap-2 rounded-full bg-success px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-success focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
+          className="bg-success hover:bg-success flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-white shadow-lg transition-colors focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:outline-none"
           aria-label={isExpanded ? "Collapse demo files" : "Show demo files"}
           aria-expanded={isExpanded}
         >
@@ -263,7 +263,7 @@ export function DemoFilesPanel({ page }: DemoFilesPanelProps) {
             />
           </svg>
           <span>Demo Files</span>
-          <span className="rounded-full bg-success px-2 py-0.5 text-xs text-white">
+          <span className="bg-success rounded-full px-2 py-0.5 text-xs text-white">
             {files.length}
           </span>
           <svg

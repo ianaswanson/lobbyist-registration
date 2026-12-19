@@ -78,11 +78,11 @@ export function HourSummary({ summary }: Props) {
         {/* Helper Text */}
         <div className="mt-2">
           {summary.thresholdExceeded ? (
-            <p className="text-sm font-medium text-destructive">
+            <p className="text-destructive text-sm font-medium">
               ⚠️ Threshold exceeded - Registration required
             </p>
           ) : isNearThreshold ? (
-            <p className="text-sm font-medium text-primary">
+            <p className="text-primary text-sm font-medium">
               ⚡ Approaching threshold -{" "}
               {summary.hoursUntilThreshold.toFixed(2)} hours remaining
             </p>
@@ -96,7 +96,7 @@ export function HourSummary({ summary }: Props) {
       </div>
 
       {/* Info Box */}
-      <div className="rounded-md border border-blue-200 bg-primary/10 p-4">
+      <div className="bg-primary/10 rounded-md border border-blue-200 p-4">
         <div className="flex">
           <div className="flex-shrink-0">
             <svg
@@ -113,10 +113,10 @@ export function HourSummary({ summary }: Props) {
             </svg>
           </div>
           <div className="ml-3">
-            <h4 className="text-sm font-medium text-primary">
+            <h4 className="text-primary text-sm font-medium">
               Registration Requirement
             </h4>
-            <p className="mt-1 text-sm text-primary">
+            <p className="text-primary mt-1 text-sm">
               Per §3.802, you must register within{" "}
               <strong>3 working days</strong> after exceeding 10 hours of
               lobbying activity in a quarter. Track time spent communicating
