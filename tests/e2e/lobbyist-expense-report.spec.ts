@@ -1,6 +1,21 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Lobbyist Expense Report", () => {
+  // All tests share one lobbyist's reports, so run them one at a time
+  test.describe.configure({ mode: "serial" });
+
+  // The reports list shows quarter and year in separate cells
+  function reportRow(page: any, quarter: string, year: string) {
+    return page
+      .locator("tr")
+      .filter({
+        has: page.locator("td", { hasText: new RegExp(`^${quarter}$`) }),
+      })
+      .filter({
+        has: page.locator("td", { hasText: new RegExp(`^${year}$`) }),
+      });
+  }
+
   // Helper function to sign in as lobbyist
   async function signInAsLobbyist(page: any) {
     await page.goto("/auth/signin");
@@ -29,6 +44,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Select Q1 2025
     await page.selectOption("select#quarter", "Q1");
     await page.fill("input#year", "2025");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     // 5. Add a manual expense
     await page.fill("input#officialName", "Commissioner Jane Smith");
@@ -67,9 +85,11 @@ test.describe("Lobbyist Expense Report", () => {
     // 10. Should redirect to reports list after submission (after 1.5 seconds)
     await page.waitForURL("/reports/lobbyist", { timeout: 5000 });
 
-    // 11. Should see the submitted report in the list
-    await expect(page.locator("text=Q1 2025")).toBeVisible();
-    await expect(page.locator("text=SUBMITTED")).toBeVisible();
+    // 11. Should see the submitted report in the list. Its due date has
+    // passed, so it may show as LATE rather than SUBMITTED.
+    const submittedRow = reportRow(page, "Q1", "2025");
+    await expect(submittedRow).toBeVisible();
+    await expect(submittedRow).toContainText(/SUBMITTED|LATE/);
   });
 
   test("should allow lobbyist to save draft", async ({ page }) => {
@@ -88,6 +108,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Select Q2 2025
     await page.selectOption("select#quarter", "Q2");
     await page.fill("input#year", "2025");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     // 4. Add an expense
     await page.fill("input#officialName", "Board Member John Doe");
@@ -159,6 +182,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Select quarter and add expense
     await page.selectOption("select#quarter", "Q3");
     await page.fill("input#year", "2025");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     await page.fill("input#officialName", "Commissioner Test");
     await page.fill("input#date", "2025-08-15");
@@ -265,6 +291,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Create a draft report for Q4 2025
     await page.selectOption("select#quarter", "Q4");
     await page.fill("input#year", "2025");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     await page.fill("input#officialName", "Commissioner Draft Test");
     await page.fill("input#date", "2025-10-15");
@@ -280,24 +309,18 @@ test.describe("Lobbyist Expense Report", () => {
     });
 
     // 5. Navigate back to reports list
-    await page.click('a:has-text("Dashboard")');
-    await page.waitForURL("/dashboard");
     await page.click('button:has-text("My Work")');
     await page.click("text=My Reports");
     await page.waitForURL("/reports/lobbyist");
 
     // 6. Find and click the edit icon for the draft report (Q4 2025)
     // Look for the row containing Q4 2025 and DRAFT status, then click edit button
-    const draftRow = page.locator('tr:has-text("Q4 2025"):has-text("DRAFT")');
+    const draftRow = reportRow(page, "Q4", "2025");
     await expect(draftRow).toBeVisible({ timeout: 5000 });
+    await expect(draftRow).toContainText("DRAFT");
 
     // Click the edit button in this row (pencil icon or Edit text)
-    await draftRow
-      .locator(
-        'button[title="Edit"], button:has-text("Edit"), a:has-text("Edit")'
-      )
-      .first()
-      .click();
+    await draftRow.locator('a[title="Edit report"]').first().click();
 
     // 7. Should navigate to edit page
     await page.waitForURL(/\/reports\/lobbyist\/edit\/[^/]+/, {
@@ -312,7 +335,7 @@ test.describe("Lobbyist Expense Report", () => {
     // 9. Verify existing expense is loaded
     await expect(page.locator("text=Commissioner Draft Test")).toBeVisible();
     await expect(page.locator("text=Draft Restaurant")).toBeVisible();
-    await expect(page.locator("text=$100.00")).toBeVisible();
+    await expect(page.locator("text=$100.00").first()).toBeVisible();
 
     // 10. Add another expense to the draft
     await page.fill("input#officialName", "Commissioner Second Expense");
@@ -323,7 +346,7 @@ test.describe("Lobbyist Expense Report", () => {
     await page.click('button:has-text("Add Expense Item")');
 
     // 11. Verify total is updated
-    await expect(page.locator("text=$175.00")).toBeVisible();
+    await expect(page.locator("text=$175.00").first()).toBeVisible();
 
     // 12. Save the updated draft
     await page.click('button:has-text("Save as Draft")');
@@ -332,19 +355,12 @@ test.describe("Lobbyist Expense Report", () => {
     });
 
     // 13. Navigate back to list and verify both expenses are saved
-    await page.click('a:has-text("Dashboard")');
-    await page.waitForURL("/dashboard");
     await page.click('button:has-text("My Work")');
     await page.click("text=My Reports");
     await page.waitForURL("/reports/lobbyist");
 
     // Click edit again to verify persistence
-    await draftRow
-      .locator(
-        'button[title="Edit"], button:has-text("Edit"), a:has-text("Edit")'
-      )
-      .first()
-      .click();
+    await draftRow.locator('a[title="Edit report"]').first().click();
     await page.waitForURL(/\/reports\/lobbyist\/edit\/[^/]+/);
 
     // Should see both expenses
@@ -370,6 +386,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Create and submit a report for Q1 2024
     await page.selectOption("select#quarter", "Q1");
     await page.fill("input#year", "2024");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     await page.fill("input#officialName", "Commissioner Final Test");
     await page.fill("input#date", "2024-01-15");
@@ -388,16 +407,14 @@ test.describe("Lobbyist Expense Report", () => {
     await page.waitForURL("/reports/lobbyist", { timeout: 5000 });
 
     // 6. Find the submitted report row
-    const submittedRow = page.locator(
-      'tr:has-text("Q1 2024"):has-text("SUBMITTED")'
-    );
+    // Its due date has passed, so it may show as LATE rather than SUBMITTED
+    const submittedRow = reportRow(page, "Q1", "2024");
     await expect(submittedRow).toBeVisible({ timeout: 5000 });
+    await expect(submittedRow).toContainText(/SUBMITTED|LATE/);
 
     // 7. Should NOT have an edit button/link (or it should be disabled/hidden)
     // Check if edit button exists
-    const editButton = submittedRow.locator(
-      'button[title="Edit"], button:has-text("Edit"), a:has-text("Edit")'
-    );
+    const editButton = submittedRow.locator('a[title="Edit report"]');
     const editButtonCount = await editButton.count();
 
     if (editButtonCount > 0) {
@@ -428,6 +445,9 @@ test.describe("Lobbyist Expense Report", () => {
     // 4. Create a draft for Q2 2024
     await page.selectOption("select#quarter", "Q2");
     await page.fill("input#year", "2024");
+    // The form reloads any saved report for this quarter; wait for that
+    // so it doesn't clear expenses added below.
+    await page.waitForLoadState("networkidle");
 
     await page.fill("input#officialName", "Commissioner Q2 Test");
     await page.fill("input#date", "2024-04-15");
@@ -456,6 +476,6 @@ test.describe("Lobbyist Expense Report", () => {
       timeout: 5000,
     });
     await expect(page.locator("text=Q2 Restaurant")).toBeVisible();
-    await expect(page.locator("text=$150.00")).toBeVisible();
+    await expect(page.locator("text=$150.00").first()).toBeVisible();
   });
 });
